@@ -64,6 +64,7 @@ export async function mockAccountApi(
               "points",
               "ai",
               "audit",
+              "dashboard",
             ],
           },
         })

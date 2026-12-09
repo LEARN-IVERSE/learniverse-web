@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  BarChart3,
   BookOpen,
   Bot,
   ClipboardCheck,
@@ -33,12 +34,14 @@ export type AdminSection =
   | "reports"
   | "points"
   | "ai"
-  | "audit";
+  | "audit"
+  | "dashboard";
 
 type Item = { key: AdminSection; label: string; icon: LucideIcon; href?: string };
 
 // Sections without a page yet are listed so the admin sees what is coming (K11b, K11c).
 const ITEMS: Item[] = [
+  { key: "dashboard", label: "Thống kê", icon: BarChart3, href: "/admin/dashboard" },
   { key: "users", label: "Tài khoản", icon: Users, href: "/admin/users" },
   { key: "content", label: "Nội dung", icon: BookOpen, href: "/admin/content" },
   { key: "reviews", label: "Chờ duyệt", icon: FileCheck2, href: "/admin/reviews" },

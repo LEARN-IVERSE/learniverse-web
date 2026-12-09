@@ -81,6 +81,50 @@ export type AiFieldOut = {
 };
 
 /**
+ * AiOut
+ *
+ * AI usage in the period. Costs are estimates from tokens times configured prices.
+ */
+export type AiOut = {
+    /**
+     * Period
+     */
+    period: '7d' | '30d' | 'all';
+    /**
+     * Messages
+     */
+    messages: number;
+    /**
+     * Images
+     */
+    images: number;
+    /**
+     * Teach Sessions
+     */
+    teach_sessions: number;
+    /**
+     * Calls
+     */
+    calls: number;
+    /**
+     * Input Tokens
+     */
+    input_tokens: number;
+    /**
+     * Output Tokens
+     */
+    output_tokens: number;
+    /**
+     * Cost By Day
+     */
+    cost_by_day: Array<DayCostOut>;
+    /**
+     * Top Users
+     */
+    top_users: Array<AiUserOut>;
+};
+
+/**
  * AiSettingsIn
  *
  * Every field is optional: null means "use the value from .env".
@@ -170,6 +214,42 @@ export type AiSettingsOut = {
      * Updated By
      */
     updated_by: string | null;
+};
+
+/**
+ * AiUserOut
+ *
+ * One account in the AI top list.
+ */
+export type AiUserOut = {
+    /**
+     * User Id
+     */
+    user_id: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Email
+     */
+    email: string;
+    /**
+     * Messages
+     */
+    messages: number;
+    /**
+     * Images
+     */
+    images: number;
+    /**
+     * Input Tokens
+     */
+    input_tokens: number;
+    /**
+     * Output Tokens
+     */
+    output_tokens: number;
 };
 
 /**
@@ -820,6 +900,42 @@ export type ConversationOut = {
      * Updated At
      */
     updated_at: string;
+};
+
+/**
+ * DayCostOut
+ *
+ * Estimated AI cost of one day.
+ */
+export type DayCostOut = {
+    /**
+     * Day
+     */
+    day: string;
+    /**
+     * Est Cost Usd
+     */
+    est_cost_usd: number;
+    /**
+     * Calls
+     */
+    calls: number;
+};
+
+/**
+ * DaySecondsOut
+ *
+ * Study time of one Vietnam calendar day.
+ */
+export type DaySecondsOut = {
+    /**
+     * Day
+     */
+    day: string;
+    /**
+     * Seconds
+     */
+    seconds: number;
 };
 
 /**
@@ -1576,6 +1692,41 @@ export type OutlineOut = {
 };
 
 /**
+ * OverviewOut
+ *
+ * Everything on the dashboard except AI and the per-student table.
+ */
+export type OverviewOut = {
+    /**
+     * Period
+     */
+    period: '7d' | '30d' | 'all';
+    /**
+     * Since
+     */
+    since: string | null;
+    users: UsersOut;
+    /**
+     * Study Seconds
+     */
+    study_seconds: number;
+    /**
+     * Study By Day
+     */
+    study_by_day: Array<DaySecondsOut>;
+    /**
+     * Study By Subject
+     */
+    study_by_subject: Array<SubjectStudyOut>;
+    stars: StarsOut;
+    streaks: StreaksOut;
+    /**
+     * Contribution Points
+     */
+    contribution_points: number;
+};
+
+/**
  * PeriodicConfigOut
  */
 export type PeriodicConfigOut = {
@@ -2158,6 +2309,26 @@ export type ReviewedQuestionOut = {
 export type Role = 'student' | 'teacher' | 'admin';
 
 /**
+ * RoleCountOut
+ *
+ * Accounts per role.
+ */
+export type RoleCountOut = {
+    /**
+     * Student
+     */
+    student: number;
+    /**
+     * Teacher
+     */
+    teacher: number;
+    /**
+     * Admin
+     */
+    admin: number;
+};
+
+/**
  * RoleIn
  */
 export type RoleIn = {
@@ -2283,6 +2454,30 @@ export type SheetOut = {
 };
 
 /**
+ * StarsOut
+ *
+ * Stars earned in the period, per subject and per activity.
+ */
+export type StarsOut = {
+    /**
+     * Total
+     */
+    total: number;
+    /**
+     * By Subject
+     */
+    by_subject: {
+        [key: string]: number;
+    };
+    /**
+     * By Activity
+     */
+    by_activity: {
+        [key: string]: number;
+    };
+};
+
+/**
  * StartIn
  */
 export type StartIn = {
@@ -2308,6 +2503,106 @@ export type StreakOut = {
 };
 
 /**
+ * StreaksOut
+ *
+ * Learners whose streak is still alive (studied today or yesterday).
+ */
+export type StreaksOut = {
+    /**
+     * Active Learners
+     */
+    active_learners: number;
+    /**
+     * Longest Current
+     */
+    longest_current: number;
+};
+
+/**
+ * StudentPageOut
+ *
+ * A page of the per-student table.
+ */
+export type StudentPageOut = {
+    /**
+     * Items
+     */
+    items: Array<StudentRowOut>;
+    /**
+     * Total
+     */
+    total: number;
+    /**
+     * Page
+     */
+    page: number;
+    /**
+     * Pages
+     */
+    pages: number;
+};
+
+/**
+ * StudentRowOut
+ *
+ * One learner in the dashboard table.
+ */
+export type StudentRowOut = {
+    /**
+     * User Id
+     */
+    user_id: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Email
+     */
+    email: string;
+    /**
+     * Study Seconds
+     */
+    study_seconds: number;
+    /**
+     * Completed Lessons
+     */
+    completed_lessons: number;
+    /**
+     * Stars
+     */
+    stars: number;
+    /**
+     * Streak
+     */
+    streak: number;
+    /**
+     * Points
+     */
+    points: number;
+    /**
+     * Ai Messages
+     */
+    ai_messages: number;
+    /**
+     * Ai Input Tokens
+     */
+    ai_input_tokens: number;
+    /**
+     * Ai Output Tokens
+     */
+    ai_output_tokens: number;
+    /**
+     * Last Login At
+     */
+    last_login_at: string | null;
+    /**
+     * Is Locked
+     */
+    is_locked: boolean;
+};
+
+/**
  * SubjectOut
  */
 export type SubjectOut = {
@@ -2327,6 +2622,30 @@ export type SubjectOut = {
      * Lesson Count
      */
     lesson_count: number;
+};
+
+/**
+ * SubjectStudyOut
+ *
+ * Study time and completed lessons of one subject in the period.
+ */
+export type SubjectStudyOut = {
+    /**
+     * Code
+     */
+    code: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Seconds
+     */
+    seconds: number;
+    /**
+     * Completed Lessons
+     */
+    completed_lessons: number;
 };
 
 /**
@@ -2689,6 +3008,27 @@ export type UserPageOut = {
      * Page Size
      */
     page_size: number;
+};
+
+/**
+ * UsersOut
+ *
+ * Account cards.
+ */
+export type UsersOut = {
+    by_role: RoleCountOut;
+    /**
+     * New In Period
+     */
+    new_in_period: number;
+    /**
+     * Active In Period
+     */
+    active_in_period: number;
+    /**
+     * Locked
+     */
+    locked: number;
 };
 
 /**
@@ -5080,3 +5420,105 @@ export type AdminEssaysGradeEssayResponses = {
 };
 
 export type AdminEssaysGradeEssayResponse = AdminEssaysGradeEssayResponses[keyof AdminEssaysGradeEssayResponses];
+
+export type AdminStatsOverviewData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Range
+         */
+        range?: '7d' | '30d' | 'all';
+    };
+    url: '/v1/admin/stats/overview';
+};
+
+export type AdminStatsOverviewErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type AdminStatsOverviewError = AdminStatsOverviewErrors[keyof AdminStatsOverviewErrors];
+
+export type AdminStatsOverviewResponses = {
+    /**
+     * Successful Response
+     */
+    200: OverviewOut;
+};
+
+export type AdminStatsOverviewResponse = AdminStatsOverviewResponses[keyof AdminStatsOverviewResponses];
+
+export type AdminStatsAiUsageData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Range
+         */
+        range?: '7d' | '30d' | 'all';
+    };
+    url: '/v1/admin/stats/ai';
+};
+
+export type AdminStatsAiUsageErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type AdminStatsAiUsageError = AdminStatsAiUsageErrors[keyof AdminStatsAiUsageErrors];
+
+export type AdminStatsAiUsageResponses = {
+    /**
+     * Successful Response
+     */
+    200: AiOut;
+};
+
+export type AdminStatsAiUsageResponse = AdminStatsAiUsageResponses[keyof AdminStatsAiUsageResponses];
+
+export type AdminStatsStudentsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Range
+         */
+        range?: '7d' | '30d' | 'all';
+        /**
+         * Q
+         */
+        q?: string;
+        /**
+         * Sort
+         */
+        sort?: 'time' | 'stars' | 'points' | 'ai_tokens';
+        /**
+         * Page
+         */
+        page?: number;
+    };
+    url: '/v1/admin/stats/students';
+};
+
+export type AdminStatsStudentsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type AdminStatsStudentsError = AdminStatsStudentsErrors[keyof AdminStatsStudentsErrors];
+
+export type AdminStatsStudentsResponses = {
+    /**
+     * Successful Response
+     */
+    200: StudentPageOut;
+};
+
+export type AdminStatsStudentsResponse = AdminStatsStudentsResponses[keyof AdminStatsStudentsResponses];
