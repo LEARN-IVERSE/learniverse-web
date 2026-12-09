@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test";
 
 import { mockCommunityApi } from "./community-mocks";
 
-// Fake catalog API for FE-only E2E tests, shaped like learniverse-api's K4 responses.
+// Fake catalog API for FE-only E2E tests, shaped like learniverse-api's responses.
 const SUBJECTS = [
   { code: "math", name: "Toán 9", textbook: "Kết nối tri thức với cuộc sống", lesson_count: 3 },
   { code: "english", name: "Tiếng Anh 9", textbook: "Global Success", lesson_count: 1 },
@@ -85,13 +85,13 @@ export const NO_PROGRESS = {
 };
 
 export async function mockCatalogApi(page: Page, progress: object = NO_PROGRESS): Promise<void> {
-  // K6: streak/time for the header, and heartbeats from activity pages.
+  // Streak and study time for the header, and heartbeats from activity pages.
   await page.route("**/api/v1/me/progress", (route) => route.fulfill({ json: progress }));
   await page.route("**/api/v1/time/heartbeat", (route) => route.fulfill({ status: 204 }));
-  // K8: boards start empty; a test that needs data registers its own route afterwards.
+  // Boards start empty; a test that needs data registers its own route afterwards.
   const emptyBoard = () => ({ items: [], me: null, updated_at: new Date().toISOString() });
   await page.route("**/api/v1/leaderboard/*", (route) => route.fulfill({ json: emptyBoard() }));
-  // K7: the header bell and /community call the API on every visit; start with an empty community.
+  // The header bell and /community call the API on every visit; start with an empty community.
   await mockCommunityApi(page);
   await page.route("**/api/v1/subjects", (route) => route.fulfill({ json: SUBJECTS }));
   await page.route("**/api/v1/subjects/*/outline", (route) =>
@@ -102,7 +102,7 @@ export async function mockCatalogApi(page: Page, progress: object = NO_PROGRESS)
   await page.route("**/api/v1/subjects/math/lessons/lesson-1", (route) =>
     route.fulfill({ json: MATH_LESSON }),
   );
-  // The theory page records reading time (K5); by default the 5 minutes have not passed yet.
+  // The theory page records reading time; by default the 5 minutes have not passed yet.
   await page.route("**/api/v1/subjects/math/lessons/lesson-1/read/*", (route) =>
     route.fulfill({ json: { started: true, completed: false, remaining_seconds: 299 } }),
   );

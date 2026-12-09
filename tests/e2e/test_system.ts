@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { mockAccountApi, STUDENT } from "./auth-mocks";
 
-// The K1 connectivity check now lives at /status inside the App Shell. It renders on its own;
+// The connectivity check lives at /status inside the App Shell. It renders on its own;
 // the API does not need to be running.
 test("system page shows the connectivity checklist", async ({ page }) => {
   await mockAccountApi(page, { signedIn: STUDENT });

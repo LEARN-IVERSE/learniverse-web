@@ -17,7 +17,7 @@ export function avatarColorClass(index: number): string {
   return AVATAR_COLORS[((index % AVATAR_COLORS.length) + AVATAR_COLORS.length) % AVATAR_COLORS.length];
 }
 
-/** Initial-letter avatar (product spec: first letter of the name, fixed colour). */
+/** Initial-letter avatar (first letter of the name, fixed colour). */
 export function UserAvatar({
   user,
   className,

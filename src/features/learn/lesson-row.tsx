@@ -39,7 +39,7 @@ function actionsFor(subject: string, lesson: LessonRowOut): Action[] {
       },
     ];
   }
-  // The four functions of a lesson (spec 1.3); "Chưa mở" while the question bank is incomplete.
+  // The four functions of a lesson; "Chưa mở" while the question bank is incomplete.
   return [
     { label: "Lý thuyết", icon: BookOpenText, href: base, soon: "", earned: has("theory") },
     {

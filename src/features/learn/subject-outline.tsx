@@ -76,7 +76,7 @@ function Outline({ outline }: { outline: OutlineOut }) {
             <p className="mt-2 text-sm text-muted-foreground">{theme.tagline}</p>
           </div>
           <div className="flex items-center gap-3">
-            {/* Stars arrive with the progress system in K5, so the ring starts empty. */}
+            {/* The outline header does not show progress: the ring is always empty. */}
             <ProgressRing value={0} size={56} stroke={6} color={theme.color} label="0%" />
             <p className="text-sm font-semibold">
               {outline.subject.lesson_count} mục

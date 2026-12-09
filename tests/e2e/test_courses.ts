@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { mockAccountApi, STUDENT } from "./auth-mocks";
 import { mockCatalogApi } from "./catalog-mocks";
 
-test.describe("courses (K4)", () => {
+test.describe("courses", () => {
   test.beforeEach(async ({ page }) => {
     await mockAccountApi(page, { signedIn: STUDENT });
     await mockCatalogApi(page);

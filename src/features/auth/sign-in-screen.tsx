@@ -12,7 +12,7 @@ import { GoogleSignIn } from "./google-sign-in";
 import { safeNextPath } from "./safe-next";
 import { useSession } from "./session";
 
-/** Public sign-in page: the only learner page that does not need an account (K3-D2). */
+/** Public sign-in page: the only learner page that does not need an account. */
 export function SignInScreen() {
   const router = useRouter();
   const session = useSession();

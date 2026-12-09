@@ -32,8 +32,8 @@ const CLOSED: Record<string, string> = {
 };
 
 /**
- * Start (or resume) an attempt, answer it, submit and show the result. Answers live in memory only
- * (K5-D6): reloading keeps the same questions but clears the choices.
+ * Start (or resume) an attempt, answer it, submit and show the result. Answers live in memory only:
+ * reloading keeps the same questions but clears the choices.
  */
 export function AttemptRunner({
   subject,
@@ -100,7 +100,7 @@ export function AttemptRunner({
       setNow(Date.now());
       if (Date.now() >= deadline) {
         window.clearInterval(t);
-        void send(); // time is up: hand the paper in as it is (K6-D4)
+        void send(); // time is up: hand the paper in as it is
       }
     }, 1000);
     return () => window.clearInterval(t);

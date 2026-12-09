@@ -239,7 +239,7 @@ function Header({ c }: { c: ChangeOut }) {
   );
 }
 
-/** /admin/reviews: the admin's queue of teacher change requests (K11-D9). */
+/** /admin/reviews: the admin's queue of teacher change requests. */
 export function ReviewQueue() {
   const [status, setStatus] = useState<ChangeStatus>("pending");
   const [list, retry] = useApi(`admin:reviews:${status}`, () =>

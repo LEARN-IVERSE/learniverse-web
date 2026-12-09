@@ -1,6 +1,6 @@
 import type { Page, Route } from "@playwright/test";
 
-// Fake K9 AI API for FE-only E2E tests, shaped like learniverse-api's responses.
+// Fake AI API for FE-only E2E tests, shaped like learniverse-api's responses.
 
 export type AiMockState = {
   conversations: { id: string; title: string; lesson: unknown; updated_at: string; messages: unknown[] }[];

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 /**
  * Run `callback` every `ms` milliseconds, but only while the tab is visible. A forgotten background tab
- * then makes no requests at all, which matters when every request counts (shared demo, tunnel quotas).
+ * then makes no requests at all.
  */
 export function useVisibleInterval(callback: () => void, ms: number, enabled = true): void {
   const latest = useRef(callback);

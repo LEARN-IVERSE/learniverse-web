@@ -3,7 +3,7 @@ import { expect, type Page, type Route, test } from "@playwright/test";
 import { mockAccountApi, STUDENT } from "./auth-mocks";
 import { mockCatalogApi } from "./catalog-mocks";
 
-// Fake K10 API: a session that the test drives turn by turn.
+// Fake AI teaching API: a session that the test drives turn by turn.
 type Grade = { score: number; feedback: string; strengths: string[]; improvements: string[] };
 
 async function mockTeachApi(
@@ -103,7 +103,7 @@ async function teachFiveTurns(page: Page) {
   }
 }
 
-test.describe("AI teaching (K10)", () => {
+test.describe("AI teaching", () => {
   test.beforeEach(async ({ page }) => {
     await mockAccountApi(page, { signedIn: STUDENT });
     await mockCatalogApi(page);

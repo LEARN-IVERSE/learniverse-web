@@ -16,7 +16,7 @@ export function RequireRole({
   children,
 }: {
   role?: MeOut["role"];
-  /** Any of these roles may enter (e.g. admins and teachers for the admin area, K11). */
+  /** Any of these roles may enter (e.g. admins and teachers for the admin area). */
   roles?: MeOut["role"][];
   children: ReactNode;
 }) {

@@ -34,7 +34,7 @@ const MEDALS: Record<1 | 2 | 3, { label: string; color: string; height: string }
   3: { label: "Đồng", color: "#c2773b", height: "h-20 md:h-24" },
 };
 
-/** "dưới 1 phút", "12 phút", "1 giờ 5 phút": the study-time format of the product spec (hours / minutes). */
+/** "dưới 1 phút", "12 phút", "1 giờ 5 phút": study time in hours and minutes. */
 export function formatStudy(seconds: number): string {
   return seconds < 60 ? "dưới 1 phút" : formatDuration(seconds);
 }
@@ -52,7 +52,7 @@ export function RankPage() {
   const [board, setBoard] = useState<Board>("contrib");
   const [version, setVersion] = useState(0);
 
-  // The server recomputes the boards on request; ask again every minute (K8-D5).
+  // The server recomputes the boards on request; ask again every minute.
   useVisibleInterval(() => setVersion((v) => v + 1), REFRESH_MS);
 
   const [contrib, retryContrib] = useApi(`contrib:${version}`, () => leaderboardContributions());
@@ -296,7 +296,7 @@ function RankRow({
   );
 }
 
-/** Where the learner stands on this board, even outside the TOP 10 (K8-D6). */
+/** Where the learner stands on this board, even outside the TOP 10. */
 function YouBar({
   board,
   mine,

@@ -38,7 +38,7 @@ function messageOf(error: unknown): string {
 
 const date = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("vi-VN") : "Chưa có");
 
-/** /admin/users: search, filter, page through accounts; lock/unlock and change roles (K11a, admins only). */
+/** /admin/users: search, filter, page through accounts; lock/unlock and change roles (admins only). */
 export function UsersAdmin({ myId }: { myId: string }) {
   const [q, setQ] = useState("");
   const [role, setRole] = useState<Role | "">("");

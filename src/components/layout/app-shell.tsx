@@ -11,7 +11,7 @@ import { NavRail } from "./nav-rail";
 import { SpaceBackdrop } from "./space-backdrop";
 
 /**
- * The frame shared by every learner page (sample D "Quỹ đạo", chosen in K2): rail on the left
+ * The frame shared by every learner page: rail on the left
  * (md and up) or tabs at the bottom (phones), header, centred content column, footer and the
  * floating AI button over a faint orbit backdrop.
  */

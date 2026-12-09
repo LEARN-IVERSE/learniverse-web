@@ -12,7 +12,7 @@ const ACTION_LABEL: Record<string, string> = {
   "user.role": "Đổi vai trò / quyền",
 };
 
-/** /admin/audit: every change made in the admin area, newest first (K11-D7). */
+/** /admin/audit: every change made in the admin area, newest first. */
 export function AuditAdmin() {
   const [page, setPage] = useState(1);
   const [state, retry] = useApi(`admin:audit:${page}`, () => adminAudit({ query: { page } }));

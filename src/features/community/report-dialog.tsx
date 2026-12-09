@@ -16,7 +16,7 @@ const REASONS: { value: ReportReason; label: string }[] = [
   { value: "other", label: "Lý do khác" },
 ];
 
-/** Report a post or a comment: pick a reason, add a note, send it to the admins (spec 2.5). */
+/** Report a post or a comment: pick a reason, add a note, send it to the admins. */
 export function ReportDialog({
   targetType,
   targetId,

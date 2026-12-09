@@ -16,7 +16,7 @@ test("community loads the first ten images and defers the rest", async ({ page }
       media: Array.from({ length: 4 }, (_, m) => ({
         id: `${n}-${m}`,
         kind: "image",
-        url: `/k12-test-image/${n}-${m}.png`,
+        url: `/test-image/${n}-${m}.png`,
         content_type: "image/png",
         file_name: `ảnh ${n}-${m}`,
       })),
@@ -24,7 +24,7 @@ test("community loads the first ten images and defers the rest", async ({ page }
   });
   await mockCommunityApi(page, { posts });
   const requested = new Set<string>();
-  await page.route("**/k12-test-image/*", (route) => {
+  await page.route("**/test-image/*", (route) => {
     requested.add(new URL(route.request().url()).pathname);
     return route.fulfill({ status: 200, contentType: "image/png", body: PIXEL });
   });
@@ -43,9 +43,9 @@ test("community loads the first ten images and defers the rest", async ({ page }
   expect(requested.size).toBe(10);
   const far = feed.getByRole("img", { name: "ảnh 10-0", exact: true });
   await expect(far).toHaveAttribute("loading", "lazy");
-  expect(requested.has("/k12-test-image/10-0.png")).toBe(false);
+  expect(requested.has("/test-image/10-0.png")).toBe(false);
   console.log(
-    `K12 ${info.project.name}: 10 bài, ${requested.size} ảnh, ${requested.size * PIXEL.length} byte ảnh trước khi cuộn`,
+    `Ảnh bảng tin ${info.project.name}: 10 bài, ${requested.size} ảnh, ${requested.size * PIXEL.length} byte ảnh trước khi cuộn`,
   );
   await far.scrollIntoViewIfNeeded();
   await expect.poll(() => far.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(1);

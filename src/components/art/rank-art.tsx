@@ -1,6 +1,6 @@
 "use client";
 
-// Leaderboard artwork (ported from UI sample D): concentric rings, the big gold medal, sunburst rays
+// Leaderboard artwork: concentric rings, the big gold medal, sunburst rays
 // and falling confetti. Deterministic and aria-hidden.
 import { polar, seeded, starPoints, useSvgId } from "./subject-art";
 
@@ -24,8 +24,6 @@ export function RingsDecor({ className }: { className?: string }) {
     </svg>
   );
 }
-
-// ---------------------------------------------------------------- leaderboard
 
 const MEDAL_STAR = starPoints(120, 190, 14, 40, 18);
 const MEDAL_DOTS = Array.from({ length: 36 }, (_, i) => polar(120, 190, 59, i * 10));

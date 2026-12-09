@@ -18,7 +18,7 @@ import { ACTIVITY_LABEL, KIND_LABEL, STATUS_LABEL, STATUS_STYLE } from "./conten
 import { type Notice, NoticeBar, useSubmit } from "./lesson-editor";
 import { AddUnitForm, UnitTitle } from "./unit-controls";
 
-/** /admin/content: subject -> group -> lesson tree with status, question counts and moves (K11b); admins also manage groups. */
+/** /admin/content: subject -> group -> lesson tree with status, question counts and moves; admins also manage groups. */
 export function ContentAdmin({ isAdmin }: { isAdmin: boolean }) {
   const [subjects, retry] = useApi("admin:content:subjects", () => adminContentEditableSubjects());
   const [picked, setPicked] = useState<string | null>(null);
