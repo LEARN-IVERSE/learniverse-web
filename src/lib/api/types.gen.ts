@@ -2580,6 +2580,18 @@ export type SubjectOut = {
      * Lesson Count
      */
     lesson_count: number;
+    /**
+     * Stars
+     */
+    stars: number;
+    /**
+     * Star Total
+     */
+    star_total: number;
+    /**
+     * Completed Lessons
+     */
+    completed_lessons: number;
 };
 
 /**
