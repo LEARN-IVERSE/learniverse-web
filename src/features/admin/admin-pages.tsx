@@ -11,6 +11,7 @@ import { AuditAdmin } from "./audit-admin";
 import { MyChanges, ReviewQueue } from "./change-requests";
 import { CommunityAdmin } from "./community-admin";
 import { ContentAdmin } from "./content-admin";
+import { DashboardAdmin } from "./dashboard-admin";
 import { EssayQueue } from "./essay-queue";
 import { ImportWizard } from "./import-wizard";
 import { LessonEditor, NewLesson } from "./lesson-editor";
@@ -193,6 +194,18 @@ export function AdminAi() {
       description="Model, số lượt mỗi ngày, giá token và nút tắt AI tạm thời. Thay đổi có hiệu lực ngay."
     >
       {() => <AiSettingsAdmin />}
+    </AdminShell>
+  );
+}
+
+export function AdminDashboard() {
+  return (
+    <AdminShell
+      active="dashboard"
+      title="Thống kê"
+      description="Người dùng, học tập, kết quả và mức dùng AI của toàn website. Chỉ quản trị viên xem được."
+    >
+      {() => <DashboardAdmin />}
     </AdminShell>
   );
 }
