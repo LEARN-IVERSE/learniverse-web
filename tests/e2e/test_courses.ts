@@ -23,6 +23,18 @@ test.describe("courses", () => {
     await expect(page.getByRole("img", { name: "0 trên 4 sao" })).toBeVisible();
   });
 
+  test("subject cards and the outline header show the learner's real progress", async ({ page }) => {
+    await page.goto("/courses");
+    const math = page.getByRole("link", { name: /Toán 9/ });
+    await expect(math).toContainText("6/12 sao");
+    await expect(page.getByRole("link", { name: /Tiếng Anh 9/ })).toContainText("0/4 sao");
+    await expect(page.getByRole("link", { name: /Ngữ văn 9/ })).toContainText("4/4 sao");
+    await math.click();
+    await expect(page.getByText("6/12 sao")).toBeVisible();
+    await expect(page.getByText("50%")).toBeVisible();
+    await expect(page.getByText("1 bài hoàn thành")).toBeVisible();
+  });
+
   test("a lesson row reveals its four functions on tap or keyboard focus", async ({ page }) => {
     await page.goto("/courses/math");
     const actions = page.getByRole("list", { name: /Chức năng của Bài 1/ });

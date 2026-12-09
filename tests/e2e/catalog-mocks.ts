@@ -4,9 +4,33 @@ import { mockCommunityApi } from "./community-mocks";
 
 // Fake catalog API for FE-only E2E tests, shaped like learniverse-api's responses.
 const SUBJECTS = [
-  { code: "math", name: "Toán 9", textbook: "Kết nối tri thức với cuộc sống", lesson_count: 3 },
-  { code: "english", name: "Tiếng Anh 9", textbook: "Global Success", lesson_count: 1 },
-  { code: "literature", name: "Ngữ văn 9", textbook: "Kết nối tri thức với cuộc sống", lesson_count: 1 },
+  {
+    code: "math",
+    name: "Toán 9",
+    textbook: "Kết nối tri thức với cuộc sống",
+    lesson_count: 3,
+    stars: 6,
+    star_total: 12,
+    completed_lessons: 1,
+  },
+  {
+    code: "english",
+    name: "Tiếng Anh 9",
+    textbook: "Global Success",
+    lesson_count: 1,
+    stars: 0,
+    star_total: 4,
+    completed_lessons: 0,
+  },
+  {
+    code: "literature",
+    name: "Ngữ văn 9",
+    textbook: "Kết nối tri thức với cuộc sống",
+    lesson_count: 1,
+    stars: 4,
+    star_total: 4,
+    completed_lessons: 1,
+  },
 ];
 
 const row = (code: string, kind: string, label: string | null, title: string, available: string[] = []) => ({

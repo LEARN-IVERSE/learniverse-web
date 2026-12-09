@@ -13,6 +13,7 @@ import { catalogSubjects } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
 
 import { artId, subjectTheme } from "./subject-theme";
+import { starShare } from "./star-share";
 import { useApi } from "./use-api";
 
 function pick(code: string) {
@@ -158,11 +159,12 @@ export function SubjectGrid() {
                       <p className="text-sm text-muted-foreground">{theme.tagline}</p>
                       <p className="mt-1 text-xs font-semibold text-slate-500">{subject.textbook}</p>
                     </div>
-                    <div className="mt-auto flex items-center gap-3">
-                      {/* Subject cards do not show progress: the ring is always empty. */}
-                      <ProgressRing value={0} size={44} stroke={5} color={theme.color} />
+                    <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2">
+                      <ProgressRing value={starShare(subject)} size={44} stroke={5} color={theme.color} />
                       <div className="text-sm">
-                        <p className="font-semibold">0 sao</p>
+                        <p className="font-semibold whitespace-nowrap">
+                          {subject.stars}/{subject.star_total} sao
+                        </p>
                         <p className="text-xs text-muted-foreground">{subject.lesson_count} mục</p>
                       </div>
                       <span
