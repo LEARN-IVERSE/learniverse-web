@@ -3,23 +3,23 @@ import { readFileSync } from "node:fs";
 
 import { expect, test } from "@playwright/test";
 
-const answerFile = process.env.K12_TEST_ANSWER_FILE;
+const answerFile = process.env.LINKED_TEST_ANSWER_FILE;
 const LESSON = "/api/v1/subjects/math/lessons/lesson-1";
 
-test("K12 persists a post with an upload and learning progress through the linked test stack", async ({
+test("persists a post with an upload and learning progress through the linked test stack", async ({
   page,
   baseURL,
 }, info) => {
   test.skip(!answerFile, "Requires the linked API test stack and its seeded answer file");
   expect(new URL(baseURL!).hostname).toBe("localhost");
-  const marker = await page.request.get("/api/__k12_test__");
+  const marker = await page.request.get("/api/__linked_test__");
   await expect(marker).toBeOK();
   expect(await marker.json()).toEqual({ isolated: true });
 
   const run = `${info.project.name}-${randomUUID().slice(0, 8)}`;
-  const email = `k12-${run}@example.test`;
+  const email = `linked-${run}@example.test`;
   const login = () =>
-    page.request.post("/api/v1/auth/google", { data: { credential: `ok|${email}|${email}|Học sinh K12` } });
+    page.request.post("/api/v1/auth/google", { data: { credential: `ok|${email}|${email}|Học sinh liên thông` } });
   await expect(await login()).toBeOK();
   await page.goto("/community");
   const title = `Ảnh nghiệm thu ${run}`;
@@ -27,7 +27,7 @@ test("K12 persists a post with an upload and learning progress through the linke
   await page.getByLabel("Tiêu đề").fill(title);
   await page.getByLabel("Nội dung", { exact: true }).fill("Thử kho tệp và lưu bài sau khi đăng nhập lại.");
   await page.getByLabel("Chọn ảnh hoặc tệp PDF").setInputFiles({
-    name: "k12.png",
+    name: "linked.png",
     mimeType: "image/png",
     buffer: Buffer.from(
       "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aKtcAAAAASUVORK5CYII=",
@@ -58,7 +58,7 @@ test("K12 persists a post with an upload and learning progress through the linke
   });
   const beat = () =>
     page.request.post("/api/v1/time/heartbeat", {
-      data: { tab_id: "k12-linked-tab", subject: "math", code: "lesson-1", activity: "exercise" },
+      data: { tab_id: "linked-tab", subject: "math", code: "lesson-1", activity: "exercise" },
     });
   expect((await beat()).status()).toBe(204);
   const submitted = await page.request.post(`/api/v1/attempts/${id}/submit`, { data: { answers } });
@@ -75,7 +75,7 @@ test("K12 persists a post with an upload and learning progress through the linke
   await expect(post).toBeVisible();
   await expect
     .poll(() =>
-      post.getByRole("img", { name: "k12.png" }).evaluate((img: HTMLImageElement) => img.naturalWidth),
+      post.getByRole("img", { name: "linked.png" }).evaluate((img: HTMLImageElement) => img.naturalWidth),
     )
     .toBe(1);
   await expect(await page.request.post("/api/v1/auth/logout")).toBeOK();
