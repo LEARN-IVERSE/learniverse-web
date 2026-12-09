@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { LessonRow } from "./lesson-row";
 import { fold } from "./search-text";
 import { artId, subjectTheme } from "./subject-theme";
+import { starShare } from "./star-share";
 import { useApi } from "./use-api";
 
 /** /courses/[subject]: chapters in book order, collapsible, with a quick filter. */
@@ -76,10 +77,18 @@ function Outline({ outline }: { outline: OutlineOut }) {
             <p className="mt-2 text-sm text-muted-foreground">{theme.tagline}</p>
           </div>
           <div className="flex items-center gap-3">
-            {/* The outline header does not show progress: the ring is always empty. */}
-            <ProgressRing value={0} size={56} stroke={6} color={theme.color} label="0%" />
+            <ProgressRing
+              value={starShare(outline.subject)}
+              size={56}
+              stroke={6}
+              color={theme.color}
+              label={`${Math.round(starShare(outline.subject) * 100)}%`}
+            />
             <p className="text-sm font-semibold">
-              {outline.subject.lesson_count} mục
+              {outline.subject.stars}/{outline.subject.star_total} sao
+              <span className="block text-xs font-normal text-muted-foreground">
+                {outline.subject.completed_lessons} bài hoàn thành · {outline.subject.lesson_count} mục
+              </span>
               <span className="block text-xs font-normal text-muted-foreground">
                 {outline.subject.textbook}
               </span>
