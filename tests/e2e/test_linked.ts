@@ -19,7 +19,9 @@ test("persists a post with an upload and learning progress through the linked te
   const run = `${info.project.name}-${randomUUID().slice(0, 8)}`;
   const email = `linked-${run}@example.test`;
   const login = () =>
-    page.request.post("/api/v1/auth/google", { data: { credential: `ok|${email}|${email}|Học sinh liên thông` } });
+    page.request.post("/api/v1/auth/google", {
+      data: { credential: `ok|${email}|${email}|Học sinh liên thông` },
+    });
   await expect(await login()).toBeOK();
   await page.goto("/community");
   const title = `Ảnh nghiệm thu ${run}`;

@@ -3,7 +3,6 @@
 // Hand-made SVG artwork for the community page. Deterministic, aria-hidden.
 import { Bubble } from "./subject-art";
 
-
 const NETWORK = [
   { x: 470, y: 64, n: "B", c: "#2563eb" },
   { x: 560, y: 36, n: "H", c: "#059669" },

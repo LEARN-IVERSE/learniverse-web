@@ -42,7 +42,6 @@ export function starPoints(cx: number, cy: number, n: number, outer: number, inn
 
 const SERIF: CSSProperties = { fontFamily: "Georgia, 'Times New Roman', serif", fontStyle: "italic" };
 
-
 /** Hero illustration: the three subject planets orbiting a central star. */
 export function OrbitSystem({
   className,
@@ -118,7 +117,6 @@ export function OrbitSystem({
     </svg>
   );
 }
-
 
 const GRID_X = Array.from({ length: 21 }, (_, i) => i * 20);
 const GRID_Y = Array.from({ length: 11 }, (_, i) => i * 20);
@@ -581,7 +579,6 @@ export function SubjectBackdrop({ id, className }: { id: SubjectId; className?: 
     </div>
   );
 }
-
 
 /** Circular progress that draws itself once on mount. */
 export function ProgressRing({
