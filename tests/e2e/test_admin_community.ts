@@ -49,7 +49,7 @@ async function mockCommunity(page: Page) {
   return { queries, acts };
 }
 
-test.describe("community admin (K11c-2)", () => {
+test.describe("community admin", () => {
   test.beforeEach(async ({ page }) => {
     await mockCatalogApi(page);
     await mockAccountApi(page, { signedIn: ADMIN });

@@ -14,7 +14,7 @@ async function openChat(page: Page) {
   return page.getByRole("region", { name: "Trợ lý AI Sao Nhí" });
 }
 
-test.describe("AI assistant (K9)", () => {
+test.describe("AI assistant", () => {
   test.beforeEach(async ({ page }) => {
     await mockAccountApi(page, { signedIn: STUDENT });
     await mockCatalogApi(page);

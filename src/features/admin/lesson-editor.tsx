@@ -36,7 +36,7 @@ const field =
 
 export type Notice = { ok: boolean; text: string } | null;
 
-/** Send one change. Admins see it live at once; teachers get a pending request (K11-D9). */
+/** Send one change. Admins see it live at once; teachers get a pending request. */
 export function useSubmit(isAdmin: boolean, onDone: () => void, setNotice: (n: Notice) => void) {
   const [busy, setBusy] = useState(false);
   async function send(body: ChangeIn, okAdmin = "Đã lưu. Học sinh thấy ngay thay đổi.") {

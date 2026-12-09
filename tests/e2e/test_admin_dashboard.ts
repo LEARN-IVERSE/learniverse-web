@@ -81,7 +81,7 @@ async function mockStats(page: Page) {
   return asked;
 }
 
-test.describe("admin dashboard (K14)", () => {
+test.describe("admin dashboard", () => {
   test.beforeEach(async ({ page }) => {
     await mockCatalogApi(page);
   });
@@ -95,7 +95,7 @@ test.describe("admin dashboard (K14)", () => {
     await expect(page.getByText("12 giờ 30 phút")).toBeVisible();
     await expect(page.getByLabel("Biểu đồ thời gian học theo ngày")).toBeVisible();
     await expect(page.getByRole("cell", { name: "Toán 9" })).toBeVisible();
-    // No total AI money anywhere on the page (owner's request).
+    // No total AI money anywhere on the page.
     await expect(page.getByText(/Tổng chi phí|Tổng tiền/)).toHaveCount(0);
     await expect(page.getByRole("cell", { name: "1.200 / 800" })).toBeVisible();
     await expect(page.getByText(/\$0\.00/)).toHaveCount(0); // no money per account

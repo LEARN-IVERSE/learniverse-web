@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 
-// Fake K5 activity API: a 3-question exercise graded in the browser test, shaped like learniverse-api.
+// Fake activity API: a 3-question exercise graded in the browser test, shaped like learniverse-api.
 const ATTEMPT_ID = "11111111-1111-4111-8111-111111111111";
 
 const QUESTIONS = [

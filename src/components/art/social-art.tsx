@@ -1,9 +1,8 @@
 "use client";
 
-// Hand-made SVG artwork for the community page (ported from UI sample D). Deterministic, aria-hidden.
+// Hand-made SVG artwork for the community page. Deterministic, aria-hidden.
 import { Bubble } from "./subject-art";
 
-// ---------------------------------------------------------------- social
 
 const NETWORK = [
   { x: 470, y: 64, n: "B", c: "#2563eb" },

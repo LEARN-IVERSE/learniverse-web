@@ -11,7 +11,7 @@ const INITIAL: Check[] = [
   { label: "Cơ sở dữ liệu", state: "loading" },
 ];
 
-/** Connectivity check FE -> /api proxy -> API -> DB (block K1). */
+/** Connectivity check FE -> /api proxy -> API -> DB. */
 export function ApiStatus() {
   const [checks, setChecks] = useState<Check[]>(INITIAL);
 

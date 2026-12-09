@@ -17,7 +17,7 @@ export function pageWindow(page: number, pages: number): (number | null)[] {
   return out;
 }
 
-/** Previous/next, numbered pages and a jump box (spec 2.6). */
+/** Previous/next, numbered pages and a jump box. */
 export function Pagination({
   page,
   pages,

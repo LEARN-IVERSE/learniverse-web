@@ -26,7 +26,7 @@ const settings = (over: Record<string, unknown> = {}) => ({
   ...over,
 });
 
-test.describe("AI settings (K11c-3)", () => {
+test.describe("AI settings", () => {
   test.beforeEach(async ({ page }) => {
     await mockCatalogApi(page);
   });

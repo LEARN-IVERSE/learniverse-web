@@ -194,7 +194,7 @@ async function mockContentApi(page: Page, who: FakeUser) {
   return sent;
 }
 
-test.describe("content management (K11b)", () => {
+test.describe("content management", () => {
   test.beforeEach(async ({ page }) => {
     await mockCatalogApi(page);
   });

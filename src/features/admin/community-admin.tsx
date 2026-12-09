@@ -33,7 +33,7 @@ const CONFIRM = {
   unhide: "Hiện lại nội dung này? Điểm đã thu lại sẽ KHÔNG được trả.",
 } as const;
 
-/** /admin/community: moderate posts and comments; reports are a tab of the same section (K11c-2). */
+/** /admin/community: moderate posts and comments; reports are a tab of the same section. */
 export function CommunityAdmin() {
   const [tab, setTab] = useState<Tab>("post");
   return (

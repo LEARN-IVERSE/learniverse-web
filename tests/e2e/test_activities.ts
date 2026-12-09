@@ -4,7 +4,7 @@ import { mockActivityApi } from "./activity-mocks";
 import { mockAccountApi, STUDENT } from "./auth-mocks";
 import { mockCatalogApi } from "./catalog-mocks";
 
-test.describe("activities (K5)", () => {
+test.describe("activities", () => {
   test.beforeEach(async ({ page }) => {
     await mockAccountApi(page, { signedIn: STUDENT });
     await mockCatalogApi(page);

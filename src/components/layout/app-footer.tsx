@@ -1,7 +1,7 @@
 import { CometLogo } from "@/components/brand/comet-logo";
 import { Wordmark } from "@/components/brand/wordmark";
 
-// Policy pages come later; the labels follow the product spec.
+// Labels only; they do not link anywhere.
 const FOOTER_LINKS = ["Giới thiệu", "Liên hệ", "Điều khoản", "Chính sách bảo mật"];
 
 export function AppFooter() {

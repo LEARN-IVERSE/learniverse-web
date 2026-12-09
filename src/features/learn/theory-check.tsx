@@ -13,7 +13,7 @@ function mmss(seconds: number): string {
 }
 
 /**
- * End of the theory page (K5-D2): the 5-question check opens once the learner has scrolled to the
+ * End of the theory page: the 5-question check opens once the learner has scrolled to the
  * end AND the theory has been open for 5 minutes. The server keeps the clock; this only counts down.
  */
 export function TheoryCheck({ subject, code }: { subject: string; code: string }) {

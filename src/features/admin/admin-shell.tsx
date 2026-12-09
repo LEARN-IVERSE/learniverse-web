@@ -39,7 +39,6 @@ export type AdminSection =
 
 type Item = { key: AdminSection; label: string; icon: LucideIcon; href?: string };
 
-// Sections without a page yet are listed so the admin sees what is coming (K11b, K11c).
 const ITEMS: Item[] = [
   { key: "dashboard", label: "Thống kê", icon: BarChart3, href: "/admin/dashboard" },
   { key: "users", label: "Tài khoản", icon: Users, href: "/admin/users" },
@@ -57,7 +56,7 @@ export function adminItems(me: AdminMeOut): Item[] {
   return ITEMS.filter((i) => me.sections.includes(i.key));
 }
 
-/** Frame of every /admin page: a menu with only the sections this account may open (K11a). */
+/** Frame of every /admin page: a menu with only the sections this account may open. */
 export function AdminShell({
   active,
   title,

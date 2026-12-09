@@ -26,7 +26,7 @@ export function LessonTheory() {
   );
   const essayCount = essays.status === "ready" ? essays.data.items.length : 0;
 
-  // Reading time counts only while this page is open and visible (K6-D5).
+  // Reading time counts only while this page is open and visible.
   useStudyTimer(subject, code, "theory", state.status === "ready" && state.data.kind === "lesson");
 
   if (state.status === "loading") return <PageSkeleton />;

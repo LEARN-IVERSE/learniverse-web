@@ -1,6 +1,6 @@
 "use client";
 
-// LEARNIVERSE brand mark, "Sao chổi L1" (chosen in K2), cartoon style: a comet swoops through a porthole. Its tapering tail
+// LEARNIVERSE brand mark, "Sao chổi L1", cartoon style: a comet swoops through a porthole. Its tapering tail
 // draws the letter L, then it pulls up and away with the number 1 as its head (L1 reads as "LI",
 // short for LEARNIVERSE). Pure shapes, no font glyphs, so it renders the same everywhere.
 import { cn } from "@/lib/utils";

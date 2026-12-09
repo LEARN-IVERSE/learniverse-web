@@ -113,7 +113,7 @@ export function CommunityPage() {
       : [],
   );
 
-  // New posts never jump into the list being read: count them and let the learner reload (K7-D5).
+  // New posts never jump into the list being read: count them and let the learner reload.
   useVisibleInterval(() => {
     void communityNewPosts({ query: { since: loadedAt.current, box: box ?? undefined } }).then(({ data }) => {
       if (data) setNewPosts({ scope: `${box}:${version}`, count: data.count });

@@ -119,7 +119,7 @@ function fromServer(s: AiSettingsOut): Draft {
   ) as Draft;
 }
 
-/** /admin/ai: model, daily allowances, token prices and the AI off switch. The API key is not here (K11c-3). */
+/** /admin/ai: model, daily allowances, token prices and the AI off switch. The API key is not here. */
 export function AiSettingsAdmin() {
   const [data, retry] = useApi("admin:ai-settings", () => adminAiGetAiSettings());
   if (data.status === "error") return <ErrorState onRetry={retry} />;

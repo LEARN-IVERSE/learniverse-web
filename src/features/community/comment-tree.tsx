@@ -17,7 +17,7 @@ import { ReportDialog } from "./report-dialog";
 import { SafeMarkdown } from "./safe-markdown";
 import { timeAgo } from "./time-ago";
 
-const MAX_DEPTH = 3; // K7-D4: deeper replies are shown on the third level with "trả lời @tên"
+const MAX_DEPTH = 3; // Deeper replies are shown on the third level with "trả lời @tên"
 
 export type CommentNode = CommentOut & { children: CommentNode[] };
 

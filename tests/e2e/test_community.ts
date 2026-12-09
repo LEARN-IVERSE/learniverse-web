@@ -9,7 +9,7 @@ const many = (n: number) =>
     makePost(i + 1, { box: { code: i % 2 ? "english" : "math", name: "" } }),
   );
 
-test.describe("community (K7)", () => {
+test.describe("community", () => {
   test.beforeEach(async ({ page }) => {
     await mockAccountApi(page, { signedIn: STUDENT });
     await mockCatalogApi(page);
@@ -274,7 +274,7 @@ const REPORT: ReportMock = {
   report_count: 2,
 };
 
-test.describe("admin reports (K7)", () => {
+test.describe("admin reports", () => {
   test("students are turned away", async ({ page }) => {
     await mockAccountApi(page, { signedIn: STUDENT });
     await mockCatalogApi(page);
@@ -304,7 +304,7 @@ test.describe("admin reports (K7)", () => {
   });
 });
 
-test.describe("background polling (K9 prep: shared demo)", () => {
+test.describe("background polling", () => {
   test("a hidden tab makes no polling requests; a visible one resumes", async ({ page }) => {
     await mockAccountApi(page, { signedIn: STUDENT });
     await page.clock.install();

@@ -72,16 +72,16 @@ pnpm vitest run tests/test_lesson_row.tsx
 pnpm playwright test tests/e2e/test_login.ts
 ```
 
-Ca liên thông K12 dùng riêng PostgreSQL và kho tệp thử cục bộ. Từ repo API, chạy:
+Ca liên thông dùng riêng PostgreSQL và kho tệp thử cục bộ. Từ repo API, chạy:
 
 ```bash
-uv run python -m tests.k12_linked_server /tmp/k12-answers.json
+uv run python -m tests.linked_server /tmp/linked-answers.json
 ```
 
 Từ repo web, khi API thử đã sẵn sàng:
 
 ```bash
-API_URL=http://127.0.0.1:8420 K12_TEST_ANSWER_FILE=/tmp/k12-answers.json pnpm test:e2e tests/e2e/test_k12_linked.ts
+API_URL=http://127.0.0.1:8420 LINKED_TEST_ANSWER_FILE=/tmp/linked-answers.json pnpm test:e2e tests/e2e/test_linked.ts
 ```
 
 Ca thử dùng trình xác minh Google giả và chỉ khởi động API trên địa chỉ loopback.

@@ -57,7 +57,7 @@ function toBase64(file: File): Promise<string> {
   });
 }
 
-/** /admin/content/import: bulk question import in four steps; nothing is saved before "Gửi" (K11-D10). */
+/** /admin/content/import: bulk question import in four steps; nothing is saved before "Gửi". */
 export function ImportWizard({ subject, isAdmin }: { subject: string; isAdmin: boolean }) {
   const [step, setStep] = useState<Step>("source");
   const [rows, setRows] = useState<Row[]>([]);
