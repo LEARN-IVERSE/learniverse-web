@@ -3,7 +3,7 @@
 import { ArrowDown, ArrowLeft, ArrowUp, Eye, Pencil, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { ErrorState } from "@/components/states/error-state";
 import { Button } from "@/components/ui/button";
@@ -30,6 +30,7 @@ import {
   TYPE_LABEL,
 } from "./content-labels";
 import { blankQuestion, QuestionForm, QuestionPreview } from "./question-form";
+import { insertParagraph, TheoryImageButton } from "./theory-image";
 
 const field =
   "w-full rounded-xl bg-white px-3 py-2 text-sm ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-400";
@@ -94,6 +95,7 @@ export function NewLesson({ subject, unit, isAdmin }: { subject: string; unit: s
       <BackLink />
       <NoticeBar notice={notice} />
       <LessonForm
+        subject={subject}
         initial={initial}
         creating
         isAdmin={isAdmin}
@@ -197,6 +199,7 @@ function LessonInfo({
     <div className="space-y-3">
       <LessonForm
         key={lesson.version}
+        subject={lesson.subject_code}
         initial={lesson.data}
         isAdmin={isAdmin}
         busy={busy}
@@ -220,6 +223,7 @@ function LessonInfo({
 
 /** Lesson fields and theory sections; each section has a live preview. */
 export function LessonForm({
+  subject,
   initial,
   creating = false,
   isAdmin,
@@ -227,6 +231,7 @@ export function LessonForm({
   onSubmit,
   onDelete,
 }: {
+  subject: string;
   initial: LessonData;
   creating?: boolean;
   isAdmin: boolean;
@@ -238,6 +243,13 @@ export function LessonForm({
   const [preview, setPreview] = useState(true);
   const set = (patch: Partial<LessonData>) => setD((cur) => ({ ...cur, ...patch }));
   const sections = d.sections ?? [];
+  const bodies = useRef<(HTMLTextAreaElement | null)[]>([]);
+  // Put the image Markdown where the cursor is, on its own paragraph.
+  const insertAt = (i: number, markdown: string) => {
+    const body = sections[i]?.body ?? "";
+    const box = bodies.current[i];
+    setSection(i, { body: insertParagraph(body, box ? box.selectionStart : body.length, markdown) });
+  };
   const setSection = (i: number, patch: Partial<{ title: string; body: string }>) =>
     set({ sections: sections.map((s, j) => (j === i ? { ...s, ...patch } : s)) });
   const move = (i: number, by: number) => {
@@ -400,6 +412,9 @@ export function LessonForm({
             </div>
             <div className={cn("grid gap-3", preview && "lg:grid-cols-2")}>
               <textarea
+                ref={(el) => {
+                  bodies.current[i] = el;
+                }}
                 aria-label={`Nội dung mục ${i + 1}`}
                 required
                 rows={8}
@@ -413,6 +428,13 @@ export function LessonForm({
                 </div>
               )}
             </div>
+            <div className="mt-2">
+              <TheoryImageButton
+                subject={subject}
+                target={`mục ${i + 1}`}
+                onInsert={(md) => insertAt(i, md)}
+              />
+            </div>
           </div>
         ))}
         <button
@@ -423,7 +445,8 @@ export function LessonForm({
           <Plus aria-hidden className="size-4" /> Thêm mục Lý thuyết
         </button>
         <p className="text-xs text-muted-foreground">
-          Gợi ý: công thức viết trong <code>$…$</code>, bảng dùng cú pháp Markdown <code>| a | b |</code>.
+          Gợi ý: công thức viết trong <code>$…$</code>, bảng dùng cú pháp Markdown <code>| a | b |</code>. Ảnh
+          chèn vào hiện dạng <code>![mô tả](media:…)</code>; có thể di chuyển hoặc xóa dòng đó như chữ thường.
         </p>
       </section>
 
@@ -522,6 +545,7 @@ function QuestionBank({
       {editing && (
         <QuestionForm
           key={editing === "new" ? "new" : editing.id}
+          subject={lesson.subject_code}
           initial={editing === "new" ? blankQuestion(filter) : editing.data}
           activities={activities}
           sectionCount={sectionCount}
