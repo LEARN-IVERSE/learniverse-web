@@ -9,7 +9,7 @@ import { type LessonAsk, onAskAboutLesson } from "@/features/ai/ask-ai";
 
 /**
  * Floating AI button with the mascot "Sao Nhí", present on every learner page (bottom right).
- * The panel holds the chat (K9); a lesson page can open it about that lesson ("Hỏi về bài này").
+ * The panel holds the chat; a lesson page can open it about that lesson ("Hỏi về bài này").
  */
 export function AiFab() {
   const [open, setOpen] = useState(false);

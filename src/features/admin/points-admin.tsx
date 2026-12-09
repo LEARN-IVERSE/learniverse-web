@@ -8,7 +8,7 @@ import { useApi } from "@/features/learn/use-api";
 import { adminCommunityPoints } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
 
-/** /admin/points: look up one account and read every line of its contribution points (K11c-2). */
+/** /admin/points: look up one account and read every line of its contribution points. */
 export function PointsAdmin() {
   const [draft, setDraft] = useState("");
   const [q, setQ] = useState("");

@@ -156,7 +156,7 @@ function EssayCard({
   );
 }
 
-/** /courses/[subject]/[code]/essays: write and submit essay answers, see the teacher's verdict (K11c-1). */
+/** /courses/[subject]/[code]/essays: write and submit essay answers, see the teacher's verdict. */
 export function EssayPage() {
   const { subject, code } = useParams<{ subject: string; code: string }>();
   const [state, retry] = useApi(`essays:${subject}/${code}`, () =>

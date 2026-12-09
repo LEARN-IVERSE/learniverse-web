@@ -283,7 +283,7 @@ export function AiChat({
   }
 
   const left = quota?.messages_left;
-  const paused = quota?.enabled === false; // an admin switched AI off (K11c-3)
+  const paused = quota?.enabled === false; // an admin switched AI off
   const outOfMessages = left === 0 || paused;
   const box = large ? "h-[min(48rem,85svh)]" : "max-h-[min(32rem,70svh)]";
   const text = large ? "text-base" : "text-sm";

@@ -1,4 +1,4 @@
-// Vietnamese labels and small helpers shared by the content editor and the review pages (K11b).
+// Vietnamese labels and small helpers shared by the content editor and the review pages.
 
 export const STATUS_LABEL: Record<string, string> = {
   draft: "Nháp",

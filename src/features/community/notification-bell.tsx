@@ -16,7 +16,7 @@ import { useSession } from "../auth/session";
 import { UserAvatar } from "../auth/user-avatar";
 import { timeAgo } from "./time-ago";
 
-const POLL_MS = 60_000; // K7-D7: ask again every minute, no live connection
+const POLL_MS = 60_000; // Ask again every minute; there is no live connection.
 
 /** Header bell: unread count, latest comments and replies, click to open the post. */
 export function NotificationBell() {

@@ -6,7 +6,7 @@ import { type Activity, progressTimeHeartbeat } from "@/lib/api-client";
 
 export const HEARTBEAT_MS = 30_000;
 
-// One random id per open tab (page load); the server merges overlapping tabs (K6).
+// One random id per open tab (page load); the server merges overlapping tabs.
 let tabId: string | null = null;
 function currentTabId(): string {
   tabId ??= `tab-${Math.random().toString(36).slice(2, 12)}${Date.now().toString(36)}`;
@@ -14,7 +14,7 @@ function currentTabId(): string {
 }
 
 /**
- * While this activity page is open AND visible, tell the server every 30 seconds (K6-D3).
+ * While this activity page is open AND visible, tell the server every 30 seconds.
  * Hidden tabs (switched away, minimized) send nothing, so they add no time.
  */
 export function useStudyTimer(subject: string, code: string, activity: Activity, enabled = true): void {

@@ -16,7 +16,7 @@ import { errorText } from "./content-labels";
 
 type Status = "pending" | "passed" | "failed";
 
-/** /admin/essays: essays waiting for a hand grade, newest first within each tab (K11c-1). */
+/** /admin/essays: essays waiting for a hand grade, newest first within each tab. */
 export function EssayQueue() {
   const [status, setStatus] = useState<Status>("pending");
   const [subject, setSubject] = useState("");

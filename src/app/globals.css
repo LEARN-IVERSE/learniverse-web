@@ -47,7 +47,7 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Brand theme from sample D "Quỹ đạo" (chosen in K2): blue + white. */
+/* Brand theme: blue + white. */
 :root {
   --background: oklch(0.982 0.012 245); /* very light sky, so white cards stand out */
   --foreground: oklch(0.208 0.042 265.755); /* slate-900 */
@@ -133,7 +133,7 @@
   }
 }
 
-/* Lesson theory text rendered from Markdown (K4). */
+/* Lesson theory text rendered from Markdown. */
 .lesson-prose {
   line-height: 1.75;
   color: var(--color-slate-700);

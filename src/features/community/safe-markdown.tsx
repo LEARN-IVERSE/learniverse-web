@@ -8,7 +8,7 @@ import remarkMath from "remark-math";
 
 import { cn } from "@/lib/utils";
 
-// K7-D3: user text is Markdown with math, never raw HTML. react-markdown builds React elements
+// User text is Markdown with math, never raw HTML. react-markdown builds React elements
 // instead of injecting HTML strings and drops `javascript:` URLs by default; we also
 // - never enable rehype-raw, so `<img onerror=...>` stays plain text,
 // - turn images into their alt text (pictures only come from uploads),

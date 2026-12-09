@@ -86,7 +86,7 @@ function Section({ title, note, children }: { title: string; note?: string; chil
   );
 }
 
-/** /admin/dashboard: users, study, results, AI usage and a per-learner table (K14, admins only). */
+/** /admin/dashboard: users, study, results, AI usage and a per-learner table (admins only). */
 export function DashboardAdmin() {
   const [period, setPeriod] = useState<Period>("30d");
   return (

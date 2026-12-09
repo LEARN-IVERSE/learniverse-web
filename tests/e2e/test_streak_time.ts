@@ -24,7 +24,7 @@ const ON_FIRE = {
   goal_target: 3,
 };
 
-test.describe("streaks and study time (K6)", () => {
+test.describe("streaks and study time", () => {
   test.beforeEach(async ({ page }) => {
     await mockAccountApi(page, { signedIn: STUDENT });
   });

@@ -14,7 +14,6 @@ import { activeNavItem } from "./nav-items";
 
 /**
  * Top bar: brand, current area, search, streak, notifications and account.
- * The account menu is live since K3, search since K4, the streak since K6; the bell since K7.
  */
 export function AppHeader() {
   return (

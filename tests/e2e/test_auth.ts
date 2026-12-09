@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { ADMIN, mockAccountApi, STUDENT, stubGoogleIdentity } from "./auth-mocks";
 import { mockCatalogApi } from "./catalog-mocks";
 
-test.describe("sign in with Google (K3)", () => {
+test.describe("sign in with Google", () => {
   test("guests are sent to sign-in, then back to the page they asked for", async ({ page }) => {
     await mockCatalogApi(page);
     await mockAccountApi(page);

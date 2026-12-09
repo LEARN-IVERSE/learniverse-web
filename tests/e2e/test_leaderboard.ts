@@ -57,7 +57,7 @@ async function mockBoards(page: Page, contrib: object = CONTRIB, time: object = 
   await page.route("**/api/v1/leaderboard/study-time", (route) => route.fulfill({ json: time }));
 }
 
-test.describe("leaderboard (K8)", () => {
+test.describe("leaderboard", () => {
   test.beforeEach(async ({ page }) => {
     await mockAccountApi(page, { signedIn: STUDENT });
     await mockCatalogApi(page);

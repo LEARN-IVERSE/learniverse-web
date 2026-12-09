@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
 
 // Helpers for FE-only E2E tests (the API is not running): fake the account endpoints and replace
-// Google's script with a local button. Real Google sign-in is checked by hand at K3 acceptance.
+// Google's script with a local button.
 
 export type FakeUser = {
   id: string;
@@ -47,7 +47,7 @@ export async function mockAccountApi(
   await page.route("**/api/v1/me", (route) =>
     current ? route.fulfill({ json: current }) : route.fulfill({ status: 401, json: UNAUTHENTICATED }),
   );
-  // K11a: the admin menu. Admins see every section; a test can register its own route for teachers.
+  // The admin menu. Admins see every section; a test can register its own route for teachers.
   await page.route("**/api/v1/admin/me", (route) =>
     current?.role === "admin"
       ? route.fulfill({

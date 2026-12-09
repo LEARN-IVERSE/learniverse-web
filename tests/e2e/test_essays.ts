@@ -76,7 +76,7 @@ const queueItem = {
   graded_at: null,
 };
 
-test.describe("essays (K11c-1)", () => {
+test.describe("essays", () => {
   test.beforeEach(async ({ page }) => {
     await mockCatalogApi(page);
   });

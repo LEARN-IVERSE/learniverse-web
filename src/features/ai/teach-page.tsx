@@ -58,7 +58,7 @@ function Progress({ answered }: { answered: number }) {
   );
 }
 
-/** /courses/[subject]/[code]/teach: "Dạy AI" (K10). The learner explains; the AI asks; the server grades. */
+/** /courses/[subject]/[code]/teach: "Dạy AI". The learner explains; the AI asks; the server grades. */
 export function TeachPage() {
   const { subject, code } = useParams<{ subject: string; code: string }>();
   const [lesson, retryLesson] = useApi(`lesson:${subject}/${code}`, () =>
@@ -87,7 +87,7 @@ export function TeachPage() {
   const l = lesson.data;
   const current = session ?? overview.data.session;
   const sessionsLeft = left ?? overview.data.sessions_left;
-  const paused = overview.data.enabled === false; // an admin switched AI off (K11c-3)
+  const paused = overview.data.enabled === false; // an admin switched AI off
   const earned = overview.data.earned || Boolean(current?.result?.star_earned);
   const open = current && (current.status === "in_progress" || current.status === "grading_failed");
   const pending = current?.turns.at(-1)?.answer === null ? current.turns.at(-1) : undefined;

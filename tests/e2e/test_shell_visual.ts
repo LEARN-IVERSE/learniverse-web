@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { mockCatalogApi } from "./catalog-mocks";
 import { mockAccountApi, STUDENT, stubGoogleIdentity } from "./auth-mocks";
 
-// K2 acceptance: the App Shell must look right on phone, tablet and desktop. The first run writes
+// The App Shell must look right on phone, tablet and desktop. The first run writes
 // reference screenshots next to this file; later runs compare pixel by pixel against them.
 // Baselines depend on OS and browser, so create and compare them on the same kind of machine.
 const SIZES = [

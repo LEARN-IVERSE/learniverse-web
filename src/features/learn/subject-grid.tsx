@@ -159,7 +159,7 @@ export function SubjectGrid() {
                       <p className="mt-1 text-xs font-semibold text-slate-500">{subject.textbook}</p>
                     </div>
                     <div className="mt-auto flex items-center gap-3">
-                      {/* Stars arrive with the progress system in K5, so every ring starts empty. */}
+                      {/* Subject cards do not show progress: the ring is always empty. */}
                       <ProgressRing value={0} size={44} stroke={5} color={theme.color} />
                       <div className="text-sm">
                         <p className="font-semibold">0 sao</p>

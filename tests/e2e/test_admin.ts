@@ -72,7 +72,7 @@ async function mockAdminApi(page: Page, users: U[]) {
   return calls;
 }
 
-test.describe("admin accounts (K11a)", () => {
+test.describe("admin accounts", () => {
   test.beforeEach(async ({ page }) => {
     await mockCatalogApi(page);
   });

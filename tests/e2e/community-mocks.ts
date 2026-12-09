@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 
-// Fake K7 community API for FE-only E2E tests, shaped like learniverse-api's responses.
+// Fake community API for FE-only E2E tests, shaped like learniverse-api's responses.
 // State lives in memory so a test can post, comment, report and see the result.
 
 const author = (name: string, initial: string, color: number, id = `u-${initial}`) => ({

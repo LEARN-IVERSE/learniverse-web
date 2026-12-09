@@ -6,7 +6,7 @@ import { ApiStatus } from "@/features/system/api-status";
 
 export const metadata: Metadata = { title: "Trạng thái hệ thống" };
 
-// K1 connectivity check, moved here from "/" in K2 (not linked from the navigation).
+// Connectivity check (web -> API -> database); not linked from the navigation.
 export default function SystemPage() {
   return (
     <RequireSession>

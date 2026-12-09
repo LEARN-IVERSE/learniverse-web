@@ -43,7 +43,7 @@ function ReportCard({ report, onChanged }: { report: ReportOut; onChanged: () =>
   const btn =
     "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold transition disabled:opacity-50";
   const done = report.status === "resolved";
-  // Locking an account is an admin-only power (K11-D2); a moderating teacher only handles content.
+  // Locking an account is an admin-only power; a moderating teacher only handles content.
   const state = useSession()?.state;
   const isAdmin = state?.status === "signed-in" && state.user.role === "admin";
 
@@ -157,7 +157,7 @@ const FILTERS: { value: ReportStatus | "all"; label: string }[] = [
   { value: "resolved", label: "Đã xử lý" },
 ];
 
-/** /admin/reports: every report with the content, the reason and the admin's decision (K7-D6). */
+/** /admin/reports: every report with the content, the reason and the admin's decision. */
 export function ReportsPage() {
   const [filter, setFilter] = useState<ReportStatus | "all">("all");
   const [version, setVersion] = useState(0);

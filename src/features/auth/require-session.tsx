@@ -9,7 +9,7 @@ import { PageSkeleton } from "@/components/states/page-skeleton";
 import { useSession } from "./session";
 
 /**
- * Learner pages need an account (decision K3-D2): guests are sent to /login?next=<here>.
+ * Learner pages need an account: guests are sent to /login?next=<here>.
  * Used inside each page (not in the layout), so the page segment always renders.
  */
 export function RequireSession({ children }: { children: ReactNode }) {
