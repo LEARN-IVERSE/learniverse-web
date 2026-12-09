@@ -493,6 +493,7 @@ function ReviseForm({
     return (
       <div className="space-y-2">
         <LessonForm
+          subject={c.subject_code}
           initial={lesson}
           creating={c.action === "lesson.create"}
           isAdmin={false}
@@ -508,6 +509,7 @@ function ReviseForm({
   const q = c.after as unknown as QuestionData;
   return (
     <QuestionForm
+      subject={c.subject_code}
       initial={q}
       activities={[q.activity]}
       sectionCount={Math.max(q.section ?? 0, 10)}
