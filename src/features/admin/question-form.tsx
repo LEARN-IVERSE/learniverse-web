@@ -1,13 +1,14 @@
 "use client";
 
 import { Plus, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { MathText } from "@/features/learn/math-text";
 import type { QuestionData } from "@/lib/api-client";
 
 import { ACTIVITY_LABEL, LEVEL_LABEL, TYPE_LABEL } from "./content-labels";
+import { insertParagraph, TheoryImageButton } from "./theory-image";
 
 const field =
   "w-full rounded-xl bg-white px-3 py-2 text-sm ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-400";
@@ -69,6 +70,7 @@ export function QuestionPreview({ q }: { q: QuestionData }) {
 
 /** Edit one question with a live preview beside it. */
 export function QuestionForm({
+  subject,
   initial,
   activities,
   sectionCount,
@@ -77,6 +79,7 @@ export function QuestionForm({
   onSubmit,
   onCancel,
 }: {
+  subject: string;
   initial: QuestionData;
   activities: string[];
   sectionCount: number;
@@ -87,6 +90,8 @@ export function QuestionForm({
 }) {
   const [q, setQ] = useState<QuestionData>(initial);
   const set = (patch: Partial<QuestionData>) => setQ((cur) => ({ ...cur, ...patch }));
+  const promptBox = useRef<HTMLTextAreaElement>(null);
+  const explanationBox = useRef<HTMLTextAreaElement>(null);
 
   function changeType(type: QuestionData["type"]) {
     if (type === "single_choice") set({ type, options: q.options?.length ? q.options : ["", ""], answer: 0 });
@@ -160,6 +165,7 @@ export function QuestionForm({
         <label className="block text-xs font-semibold text-slate-600">
           Đề bài (Markdown, công thức trong $…$)
           <textarea
+            ref={promptBox}
             required
             rows={3}
             className={field}
@@ -167,6 +173,16 @@ export function QuestionForm({
             onChange={(e) => set({ prompt: e.target.value })}
           />
         </label>
+        <TheoryImageButton
+          subject={subject}
+          target="đề bài"
+          onInsert={(md) =>
+            setQ((cur) => ({
+              ...cur,
+              prompt: insertParagraph(cur.prompt, promptBox.current?.selectionStart ?? cur.prompt.length, md),
+            }))
+          }
+        />
 
         {q.type === "single_choice" && (
           <fieldset className="space-y-1.5">
@@ -246,12 +262,26 @@ export function QuestionForm({
           <label className="block text-xs font-semibold text-slate-600">
             Giải thích (hiện sau khi nộp bài)
             <textarea
+              ref={explanationBox}
               rows={2}
               className={field}
               value={q.explanation ?? ""}
               onChange={(e) => set({ explanation: e.target.value })}
             />
           </label>
+        )}
+        {q.type !== "essay" && (
+          <TheoryImageButton
+            subject={subject}
+            target="lời giải"
+            onInsert={(md) =>
+              setQ((cur) => {
+                const text = cur.explanation ?? "";
+                const at = explanationBox.current?.selectionStart ?? text.length;
+                return { ...cur, explanation: insertParagraph(text, at, md) };
+              })
+            }
+          />
         )}
         {sectionCount > 0 && (
           <label className="block text-xs font-semibold text-slate-600">

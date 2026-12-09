@@ -218,8 +218,6 @@ export type AiSettingsOut = {
 
 /**
  * AiUserOut
- *
- * One account in the AI top list.
  */
 export type AiUserOut = {
     /**
@@ -401,8 +399,6 @@ export type BoxOut = {
 
 /**
  * BulkData
- *
- * Bulk question creation payload.
  */
 export type BulkData = {
     /**
@@ -413,8 +409,6 @@ export type BulkData = {
 
 /**
  * BulkItem
- *
- * One question to create in bulk import.
  */
 export type BulkItem = {
     /**
@@ -431,8 +425,6 @@ export type ChangeAction = 'lesson.create' | 'lesson.update' | 'lesson.delete' |
 
 /**
  * ChangeIn
- *
- * Incoming change request payload (create/update/delete lesson or question, bulk import, move).
  */
 export type ChangeIn = {
     action: ChangeAction;
@@ -460,8 +452,6 @@ export type ChangeIn = {
 
 /**
  * ChangeOut
- *
- * Public representation of a content change request.
  */
 export type ChangeOut = {
     /**
@@ -530,8 +520,6 @@ export type ChangeOut = {
 
 /**
  * ChangePageOut
- *
- * Paginated change request list.
  */
 export type ChangePageOut = {
     /**
@@ -726,8 +714,6 @@ export type CommunityResultOut = {
 
 /**
  * ContentLessonOut
- *
- * Lesson summary for content tree with question counts and pending changes.
  */
 export type ContentLessonOut = {
     /**
@@ -772,8 +758,6 @@ export type ContentLessonOut = {
 
 /**
  * ContentQuestionOut
- *
- * Question summary for content editor.
  */
 export type ContentQuestionOut = {
     /**
@@ -793,8 +777,6 @@ export type ContentQuestionOut = {
 
 /**
  * ContentUnitOut
- *
- * Unit with its lessons for content tree.
  */
 export type ContentUnitOut = {
     /**
@@ -904,8 +886,6 @@ export type ConversationOut = {
 
 /**
  * DayCostOut
- *
- * Estimated AI cost of one day.
  */
 export type DayCostOut = {
     /**
@@ -924,8 +904,6 @@ export type DayCostOut = {
 
 /**
  * DaySecondsOut
- *
- * Study time of one Vietnam calendar day.
  */
 export type DaySecondsOut = {
     /**
@@ -954,8 +932,6 @@ export type DbHealthOut = {
 
 /**
  * EditableSubjectOut
- *
- * Subject user can edit (has CONTENT permission).
  */
 export type EditableSubjectOut = {
     /**
@@ -1165,8 +1141,6 @@ export type GradeIn = {
 
 /**
  * GradeOut
- *
- * Final grade and feedback for a teaching session.
  */
 export type GradeOut = {
     /**
@@ -1314,8 +1288,6 @@ export type LessonData = {
 
 /**
  * LessonEditOut
- *
- * Full lesson data for editing with all questions.
  */
 export type LessonEditOut = {
     /**
@@ -1433,7 +1405,7 @@ export type LessonRowOut = {
 /**
  * LessonStatus
  *
- * K11-D4: learners only see published lessons; a lesson with results is hidden, never deleted.
+ * Learners only see published lessons; a lesson with results is hidden, never deleted.
  */
 export type LessonStatus = 'draft' | 'published' | 'hidden';
 
@@ -1693,8 +1665,6 @@ export type OutlineOut = {
 
 /**
  * OverviewOut
- *
- * Everything on the dashboard except AI and the per-student table.
  */
 export type OverviewOut = {
     /**
@@ -1747,7 +1717,7 @@ export type PeriodicConfigOut = {
 /**
  * PeriodicIn
  *
- * Set by the content team for each periodic review or test (spec 1.6).
+ * Set by the content team for each periodic review or test.
  */
 export type PeriodicIn = {
     /**
@@ -1767,7 +1737,7 @@ export type PeriodicIn = {
 /**
  * Permission
  *
- * What a teacher may do (K11-D2). Admins implicitly have all of them.
+ * What a teacher may do. Admins implicitly have all of them.
  */
 export type Permission = 'content' | 'essay_review' | 'moderation';
 
@@ -1984,8 +1954,6 @@ export type PostPageOut = {
 
 /**
  * QuestionData
- *
- * Editable fields of a question for content management.
  */
 export type QuestionData = {
     activity: Activity;
@@ -2016,7 +1984,7 @@ export type QuestionData = {
 /**
  * QuestionLevel
  *
- * Difficulty levels of the Vietnamese curriculum (K11b).
+ * Difficulty levels of the Vietnamese curriculum.
  */
 export type QuestionLevel = 'recognize' | 'understand' | 'apply' | 'apply_high';
 
@@ -2090,8 +2058,6 @@ export type ReadStatusOut = {
 
 /**
  * RejectIn
- *
- * Rejection note for change request.
  */
 export type RejectIn = {
     /**
@@ -2303,15 +2269,11 @@ export type ReviewedQuestionOut = {
 
 /**
  * Role
- *
- * One role per user (decision K3-D1).
  */
 export type Role = 'student' | 'teacher' | 'admin';
 
 /**
  * RoleCountOut
- *
- * Accounts per role.
  */
 export type RoleCountOut = {
     /**
@@ -2520,8 +2482,6 @@ export type StreaksOut = {
 
 /**
  * StudentPageOut
- *
- * A page of the per-student table.
  */
 export type StudentPageOut = {
     /**
@@ -2544,8 +2504,6 @@ export type StudentPageOut = {
 
 /**
  * StudentRowOut
- *
- * One learner in the dashboard table.
  */
 export type StudentRowOut = {
     /**
@@ -2626,8 +2584,6 @@ export type SubjectOut = {
 
 /**
  * SubjectStudyOut
- *
- * Study time and completed lessons of one subject in the period.
  */
 export type SubjectStudyOut = {
     /**
@@ -2650,8 +2606,6 @@ export type SubjectStudyOut = {
 
 /**
  * SubjectTreeOut
- *
- * Subject tree with units and lessons for content management.
  */
 export type SubjectTreeOut = {
     /**
@@ -2698,8 +2652,6 @@ export type TargetType = 'post' | 'comment';
 
 /**
  * TeachAnswerIn
- *
- * Learner's answer to AI student question.
  */
 export type TeachAnswerIn = {
     /**
@@ -2710,8 +2662,6 @@ export type TeachAnswerIn = {
 
 /**
  * TeachLessonIn
- *
- * Request to start teaching a lesson.
  */
 export type TeachLessonIn = {
     /**
@@ -2726,8 +2676,6 @@ export type TeachLessonIn = {
 
 /**
  * TeachOverviewOut
- *
- * Teaching overview for a lesson (latest session, star status, quota).
  */
 export type TeachOverviewOut = {
     session: TeachSessionOut | null;
@@ -2751,8 +2699,6 @@ export type TeachOverviewOut = {
 
 /**
  * TeachSessionOut
- *
- * Full teaching session with turns and optional result.
  */
 export type TeachSessionOut = {
     /**
@@ -2791,6 +2737,30 @@ export type TeachSessionOut = {
 };
 
 /**
+ * TheoryImageIn
+ *
+ * An image to place in the theory of a lesson of `subject`.
+ */
+export type TheoryImageIn = {
+    /**
+     * Subject
+     */
+    subject: string;
+    /**
+     * Content Type
+     */
+    content_type: string;
+    /**
+     * Size
+     */
+    size: number;
+    /**
+     * File Name
+     */
+    file_name: string;
+};
+
+/**
  * TimeBoardOut
  */
 export type TimeBoardOut = {
@@ -2826,8 +2796,6 @@ export type TimeRowOut = {
 
 /**
  * TurnOut
- *
- * One teaching turn (AI question + optional learner answer).
  */
 export type TurnOut = {
     /**
@@ -2862,8 +2830,6 @@ export type UnitIn = {
 
 /**
  * UnitMoveIn
- *
- * Move a group one place up or down.
  */
 export type UnitMoveIn = {
     /**
@@ -2874,8 +2840,6 @@ export type UnitMoveIn = {
 
 /**
  * UnitRenameIn
- *
- * New title for a group.
  */
 export type UnitRenameIn = {
     /**
@@ -3012,8 +2976,6 @@ export type UserPageOut = {
 
 /**
  * UsersOut
- *
- * Account cards.
  */
 export type UsersOut = {
     by_role: RoleCountOut;
@@ -3075,8 +3037,6 @@ export type WeekDayOut = {
 
 /**
  * UnitOut
- *
- * A group after a change.
  */
 export type AppModulesAdminUnitsUnitOut = {
     /**
@@ -3689,6 +3649,27 @@ export type CommunityPutUploadResponses = {
 };
 
 export type CommunityPutUploadResponse = CommunityPutUploadResponses[keyof CommunityPutUploadResponses];
+
+export type CommunityTheoryImageData = {
+    body?: never;
+    path: {
+        /**
+         * Media Id
+         */
+        media_id: string;
+    };
+    query?: never;
+    url: '/v1/media/{media_id}';
+};
+
+export type CommunityTheoryImageErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CommunityTheoryImageError = CommunityTheoryImageErrors[keyof CommunityTheoryImageErrors];
 
 export type CommunityListPostsData = {
     body?: never;
@@ -5086,6 +5067,31 @@ export type AdminContentMoveUnitResponses = {
 };
 
 export type AdminContentMoveUnitResponse = AdminContentMoveUnitResponses[keyof AdminContentMoveUnitResponses];
+
+export type AdminContentTheoryImageData = {
+    body: TheoryImageIn;
+    path?: never;
+    query?: never;
+    url: '/v1/admin/content/images';
+};
+
+export type AdminContentTheoryImageErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type AdminContentTheoryImageError = AdminContentTheoryImageErrors[keyof AdminContentTheoryImageErrors];
+
+export type AdminContentTheoryImageResponses = {
+    /**
+     * Successful Response
+     */
+    200: UploadOut;
+};
+
+export type AdminContentTheoryImageResponse = AdminContentTheoryImageResponses[keyof AdminContentTheoryImageResponses];
 
 export type AdminContentImportTemplateData = {
     body?: never;
