@@ -8,7 +8,7 @@ import { MathText } from "@/features/learn/math-text";
 import type { QuestionData } from "@/lib/api-client";
 
 import { ACTIVITY_LABEL, LEVEL_LABEL, TYPE_LABEL } from "./content-labels";
-import { insertParagraph, TheoryImageButton } from "./theory-image";
+import { EditorToolbar, FormulaButton } from "./editor-toolbar";
 
 const field =
   "w-full rounded-xl bg-white px-3 py-2 text-sm ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-400";
@@ -92,6 +92,7 @@ export function QuestionForm({
   const set = (patch: Partial<QuestionData>) => setQ((cur) => ({ ...cur, ...patch }));
   const promptBox = useRef<HTMLTextAreaElement>(null);
   const explanationBox = useRef<HTMLTextAreaElement>(null);
+  const optionBoxes = useRef<(HTMLInputElement | null)[]>([]);
 
   function changeType(type: QuestionData["type"]) {
     if (type === "single_choice") set({ type, options: q.options?.length ? q.options : ["", ""], answer: 0 });
@@ -162,6 +163,13 @@ export function QuestionForm({
             </select>
           </label>
         </div>
+        <EditorToolbar
+          box={promptBox}
+          value={q.prompt}
+          onChange={(prompt) => set({ prompt })}
+          subject={subject}
+          target="đề bài"
+        />
         <label className="block text-xs font-semibold text-slate-600">
           Đề bài (Markdown, công thức trong $…$)
           <textarea
@@ -173,16 +181,6 @@ export function QuestionForm({
             onChange={(e) => set({ prompt: e.target.value })}
           />
         </label>
-        <TheoryImageButton
-          subject={subject}
-          target="đề bài"
-          onInsert={(md) =>
-            setQ((cur) => ({
-              ...cur,
-              prompt: insertParagraph(cur.prompt, promptBox.current?.selectionStart ?? cur.prompt.length, md),
-            }))
-          }
-        />
 
         {q.type === "single_choice" && (
           <fieldset className="space-y-1.5">
@@ -199,10 +197,24 @@ export function QuestionForm({
                   onChange={() => set({ answer: i })}
                 />
                 <input
+                  ref={(el) => {
+                    optionBoxes.current[i] = el;
+                  }}
                   aria-label={`Lựa chọn ${String.fromCharCode(65 + i)}`}
                   className={field}
                   value={o}
                   onChange={(e) => set({ options: options.map((x, j) => (j === i ? e.target.value : x)) })}
+                />
+                <FormulaButton
+                  inlineOnly
+                  label={`Công thức cho lựa chọn ${String.fromCharCode(65 + i)}`}
+                  box={{
+                    get current() {
+                      return optionBoxes.current[i] ?? null;
+                    },
+                  }}
+                  value={o}
+                  onChange={(v) => set({ options: options.map((x, j) => (j === i ? v : x)) })}
                 />
                 <button
                   type="button"
@@ -259,6 +271,15 @@ export function QuestionForm({
           </label>
         )}
         {q.type !== "essay" && (
+          <EditorToolbar
+            box={explanationBox}
+            value={q.explanation ?? ""}
+            onChange={(explanation) => set({ explanation })}
+            subject={subject}
+            target="lời giải"
+          />
+        )}
+        {q.type !== "essay" && (
           <label className="block text-xs font-semibold text-slate-600">
             Giải thích (hiện sau khi nộp bài)
             <textarea
@@ -269,19 +290,6 @@ export function QuestionForm({
               onChange={(e) => set({ explanation: e.target.value })}
             />
           </label>
-        )}
-        {q.type !== "essay" && (
-          <TheoryImageButton
-            subject={subject}
-            target="lời giải"
-            onInsert={(md) =>
-              setQ((cur) => {
-                const text = cur.explanation ?? "";
-                const at = explanationBox.current?.selectionStart ?? text.length;
-                return { ...cur, explanation: insertParagraph(text, at, md) };
-              })
-            }
-          />
         )}
         {sectionCount > 0 && (
           <label className="block text-xs font-semibold text-slate-600">

@@ -30,7 +30,7 @@ import {
   TYPE_LABEL,
 } from "./content-labels";
 import { blankQuestion, QuestionForm, QuestionPreview } from "./question-form";
-import { insertParagraph, TheoryImageButton } from "./theory-image";
+import { EditorToolbar } from "./editor-toolbar";
 
 const field =
   "w-full rounded-xl bg-white px-3 py-2 text-sm ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-400";
@@ -244,12 +244,11 @@ export function LessonForm({
   const set = (patch: Partial<LessonData>) => setD((cur) => ({ ...cur, ...patch }));
   const sections = d.sections ?? [];
   const bodies = useRef<(HTMLTextAreaElement | null)[]>([]);
-  // Put the image Markdown where the cursor is, on its own paragraph.
-  const insertAt = (i: number, markdown: string) => {
-    const body = sections[i]?.body ?? "";
-    const box = bodies.current[i];
-    setSection(i, { body: insertParagraph(body, box ? box.selectionStart : body.length, markdown) });
-  };
+  const boxOf = (i: number) => ({
+    get current() {
+      return bodies.current[i] ?? null;
+    },
+  });
   const setSection = (i: number, patch: Partial<{ title: string; body: string }>) =>
     set({ sections: sections.map((s, j) => (j === i ? { ...s, ...patch } : s)) });
   const move = (i: number, by: number) => {
@@ -410,7 +409,14 @@ export function LessonForm({
                 <Trash2 className="size-4" />
               </button>
             </div>
-            <div className={cn("grid gap-3", preview && "lg:grid-cols-2")}>
+            <EditorToolbar
+              box={boxOf(i)}
+              value={s.body}
+              onChange={(body) => setSection(i, { body })}
+              subject={subject}
+              target={`mục ${i + 1}`}
+            />
+            <div className={cn("mt-1 grid gap-3", preview && "lg:grid-cols-2")}>
               <textarea
                 ref={(el) => {
                   bodies.current[i] = el;
@@ -427,13 +433,6 @@ export function LessonForm({
                   <MathText md={s.body || "_(trống)_"} />
                 </div>
               )}
-            </div>
-            <div className="mt-2">
-              <TheoryImageButton
-                subject={subject}
-                target={`mục ${i + 1}`}
-                onInsert={(md) => insertAt(i, md)}
-              />
             </div>
           </div>
         ))}
