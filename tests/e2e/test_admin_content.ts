@@ -237,7 +237,7 @@ test.describe("content management", () => {
     await page.getByRole("button", { name: "Bài tập (1)" }).click();
     await page.getByRole("button", { name: "Thêm câu hỏi" }).click();
     const form = page.getByRole("form", { name: "Soạn câu hỏi" });
-    await form.getByLabel("Đề bài").fill("Nghiệm của $x + 1 = 3$ là?");
+    await form.getByLabel(/^Đề bài/).fill("Nghiệm của $x + 1 = 3$ là?");
     await form.getByLabel("Lựa chọn A", { exact: true }).fill("1");
     await form.getByLabel("Lựa chọn B", { exact: true }).fill("2");
     await form.getByLabel("Đáp án đúng là B").check();
