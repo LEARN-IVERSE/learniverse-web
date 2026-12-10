@@ -6,6 +6,8 @@ import ReactMarkdown, { type Components, defaultUrlTransform } from "react-markd
 import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";
 
+import { remarkNoIndentedCode } from "@/lib/no-indented-code";
+
 import { cn } from "@/lib/utils";
 
 const MEDIA = /^media:([0-9a-f-]{36})$/i;
@@ -38,7 +40,7 @@ export function MathText({ md, className }: { md: string; className?: string }) 
   return (
     <div className={cn("lesson-prose", className)}>
       <ReactMarkdown
-        remarkPlugins={[remarkMath]}
+        remarkPlugins={[remarkMath, remarkNoIndentedCode]}
         rehypePlugins={[rehypeKatex]}
         urlTransform={urlTransform}
         components={components}
