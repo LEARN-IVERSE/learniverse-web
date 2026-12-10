@@ -6,6 +6,8 @@ import ReactMarkdown, { type Components } from "react-markdown";
 import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";
 
+import { remarkNoIndentedCode } from "@/lib/no-indented-code";
+
 import { cn } from "@/lib/utils";
 
 // User text is Markdown with math, never raw HTML. react-markdown builds React elements
@@ -29,7 +31,7 @@ export function SafeMarkdown({ md, className }: { md: string; className?: string
   return (
     <div className={cn("lesson-prose break-words", className)}>
       <ReactMarkdown
-        remarkPlugins={[remarkMath]}
+        remarkPlugins={[remarkMath, remarkNoIndentedCode]}
         rehypePlugins={[rehypeKatex]}
         disallowedElements={["img", "iframe", "script", "style"]}
         unwrapDisallowed

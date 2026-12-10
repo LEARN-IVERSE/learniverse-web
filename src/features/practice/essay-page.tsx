@@ -178,7 +178,7 @@ export function EssayPage() {
     );
   }
   return (
-    <div className="mx-auto max-w-3xl space-y-5">
+    <div className="space-y-5">
       <Link
         href={`/courses/${subject}/${code}`}
         className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:underline"

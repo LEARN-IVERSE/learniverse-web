@@ -39,7 +39,7 @@ export function LessonTheory() {
 
   const lesson = state.data;
   return (
-    <article className="mx-auto max-w-3xl">
+    <article>
       <Link
         href={`/courses/${lesson.subject_code}`}
         className="text-sm font-semibold text-blue-700 hover:underline"
