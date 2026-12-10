@@ -3,9 +3,11 @@
 import {
   AlertTriangle,
   ArrowLeft,
+  BookOpen,
   CheckCircle2,
   ClipboardPaste,
   Download,
+  ExternalLink,
   FileUp,
   Trash2,
   XCircle,
@@ -56,6 +58,65 @@ function toBase64(file: File): Promise<string> {
     reader.onerror = () => reject(reader.error);
     reader.readAsDataURL(file);
   });
+}
+
+type Target = { id: string | null; code: string; title: string | null; count: number };
+
+/** Groups rows by the lesson they go into, in sheet order. */
+function targetsOf(rows: RowOut[]): Target[] {
+  const byCode = new Map<string, Target>();
+  for (const r of rows) {
+    const t = byCode.get(r.lesson_code);
+    if (t) t.count++;
+    else
+      byCode.set(r.lesson_code, {
+        id: r.lesson_id ?? null,
+        code: r.lesson_code,
+        title: r.lesson_title ?? null,
+        count: 1,
+      });
+  }
+  return [...byCode.values()];
+}
+
+function TargetList({
+  heading,
+  targets,
+  links = false,
+}: {
+  heading: string;
+  targets: Target[];
+  links?: boolean;
+}) {
+  if (targets.length === 0) return null;
+  return (
+    <section aria-label={heading} className="rounded-2xl bg-white p-4 ring-1 ring-blue-200">
+      <h2 className="mb-2 flex items-center gap-1.5 text-sm font-bold text-blue-900">
+        <BookOpen aria-hidden className="size-4" /> {heading}
+      </h2>
+      <ul className="space-y-1.5 text-sm">
+        {targets.map((t) => (
+          <li key={t.code} className="flex flex-wrap items-center gap-2">
+            {t.title ? (
+              <b className="text-slate-900">{t.title}</b>
+            ) : (
+              <span className="font-semibold text-rose-700">Không tìm thấy bài</span>
+            )}
+            <code className="rounded bg-slate-100 px-1.5 text-xs text-slate-600">{t.code}</code>
+            <span className="text-slate-600">· {t.count} câu</span>
+            {links && t.id && (
+              <Link
+                href={`/admin/content/lessons/${t.id}`}
+                className="ml-auto inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold text-blue-700 ring-1 ring-blue-200 hover:bg-blue-50"
+              >
+                Mở bài <ExternalLink aria-hidden className="size-3.5" />
+              </Link>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }
 
 /** /admin/content/import: bulk question import in four steps; nothing is saved before "Gửi". */
@@ -111,6 +172,7 @@ export function ImportWizard({ subject, isAdmin }: { subject: string; isAdmin: b
     .map((r, i) => ({ r, i }))
     .filter(({ r, i }) => r.question && (r.status === "ok" || (r.status === "duplicate" && force.has(i))));
   const lessonCount = new Set(included.map(({ r }) => r.lesson_code)).size;
+  const targets = targetsOf(included.map(({ r }) => r));
 
   function submit() {
     void send(
@@ -207,6 +269,10 @@ export function ImportWizard({ subject, isAdmin }: { subject: string; isAdmin: b
 
       {step === "check" && (
         <div className="space-y-3">
+          <TargetList
+            heading="Các câu hỏi sẽ vào bài"
+            targets={targetsOf(results.filter((r) => r.status !== "error" || !r.lesson_id))}
+          />
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-emerald-800 ring-1 ring-emerald-200">
               <CheckCircle2 aria-hidden className="size-4" /> {counts.ok} hợp lệ
@@ -381,6 +447,7 @@ export function ImportWizard({ subject, isAdmin }: { subject: string; isAdmin: b
               ? "Câu hỏi hiện với học sinh ngay khi bạn bấm Thêm."
               : "Cả đợt sẽ thành một yêu cầu gửi quản trị viên duyệt."}
           </p>
+          <TargetList heading="Các câu hỏi sẽ vào bài" targets={targets} />
           <ol aria-label="Xem trước câu hỏi" className="space-y-2">
             {included.map(({ r, i }, n) => (
               <li key={i} className="rounded-2xl bg-white p-4 ring-1 ring-slate-100">
@@ -403,25 +470,32 @@ export function ImportWizard({ subject, isAdmin }: { subject: string; isAdmin: b
       )}
 
       {step === "done" && (
-        <div className="flex flex-wrap gap-2">
-          <Button
-            type="button"
-            onClick={() => {
-              setRows([]);
-              setResults([]);
-              setPasted("");
-              setNotice(null);
-              setStep("source");
-            }}
-          >
-            Nạp đợt khác
-          </Button>
-          <Link
-            href={isAdmin ? "/admin/content" : "/admin/my-changes"}
-            className="inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold text-blue-700 ring-1 ring-blue-200"
-          >
-            {isAdmin ? "Về cây nội dung" : "Xem Yêu cầu của tôi"}
-          </Link>
+        <div className="space-y-3">
+          <TargetList
+            heading={isAdmin ? "Đã thêm vào bài" : "Đã gửi duyệt cho bài"}
+            targets={targets}
+            links={isAdmin}
+          />
+          <div className="flex flex-wrap gap-2">
+            <Button
+              type="button"
+              onClick={() => {
+                setRows([]);
+                setResults([]);
+                setPasted("");
+                setNotice(null);
+                setStep("source");
+              }}
+            >
+              Nạp đợt khác
+            </Button>
+            <Link
+              href={isAdmin ? "/admin/content" : "/admin/my-changes"}
+              className="inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold text-blue-700 ring-1 ring-blue-200"
+            >
+              {isAdmin ? "Về cây nội dung" : "Xem Yêu cầu của tôi"}
+            </Link>
+          </div>
         </div>
       )}
     </div>
