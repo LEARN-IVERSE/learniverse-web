@@ -10,6 +10,7 @@ import { putWithProgress } from "@/lib/upload";
 
 import { errorText } from "./content-labels";
 import { EditorToolbar } from "./editor-toolbar";
+import { FilePicker } from "./file-picker";
 import { renderable } from "./formula-dialog";
 import { formulas } from "./markdown-edit";
 import { imageMarkdown } from "./theory-image";
@@ -119,19 +120,16 @@ export function OcrDialog({
 
         {step !== "review" && (
           <div className="flex flex-wrap items-end gap-2">
-            <label className="flex flex-col text-xs font-semibold text-slate-600">
-              Ảnh (JPG, PNG, WebP, tối đa 5 MB)
-              <input
-                type="file"
-                accept={TYPES.join(",")}
-                disabled={step === "working"}
-                onChange={(e) => {
-                  setRead(null);
-                  pick(e.target.files?.[0]);
-                }}
-                className="mt-1 text-sm"
-              />
-            </label>
+            <FilePicker
+              label="Ảnh (JPG, PNG, WebP, tối đa 5 MB)"
+              accept={TYPES.join(",")}
+              fileName={file?.name ?? null}
+              disabled={step === "working"}
+              onPick={(f) => {
+                setRead(null);
+                pick(f);
+              }}
+            />
             <Button type="button" disabled={!file || step === "working"} onClick={() => void start()}>
               <ScanText aria-hidden className="size-4" />
               {step === "working"

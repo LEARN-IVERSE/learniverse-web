@@ -8,6 +8,7 @@ import { adminContentTheoryImage } from "@/lib/api-client";
 import { putWithProgress } from "@/lib/upload";
 
 import { errorText } from "./content-labels";
+import { FilePicker } from "./file-picker";
 
 const TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MAX_BYTES = 5 << 20;
@@ -95,16 +96,13 @@ export function TheoryImageButton({
       aria-label={`Chèn ảnh vào ${target}`}
       className="flex w-full flex-wrap items-end gap-2 rounded-xl bg-blue-50/60 p-3 ring-1 ring-blue-100"
     >
-      <label className="flex flex-col text-xs font-semibold text-slate-600">
-        Ảnh (JPG, PNG, WebP, tối đa 5 MB)
-        <input
-          type="file"
-          accept={TYPES.join(",")}
-          disabled={progress !== null}
-          onChange={(e) => pick(e.target.files?.[0])}
-          className="mt-1 text-sm"
-        />
-      </label>
+      <FilePicker
+        label="Ảnh (JPG, PNG, WebP, tối đa 5 MB)"
+        accept={TYPES.join(",")}
+        fileName={file?.name ?? null}
+        disabled={progress !== null}
+        onPick={pick}
+      />
       <label className="flex min-w-48 flex-1 flex-col text-xs font-semibold text-slate-600">
         Mô tả ảnh
         <input
