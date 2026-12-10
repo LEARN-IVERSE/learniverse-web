@@ -26,6 +26,7 @@ type Key =
   | "daily_messages"
   | "daily_images"
   | "daily_teach_sessions"
+  | "daily_ocr"
   | "price_input_per_m"
   | "price_output_per_m";
 
@@ -92,6 +93,12 @@ const FIELDS: Field[] = [
     key: "daily_teach_sessions",
     label: "Số phiên Dạy AI mỗi học sinh mỗi ngày",
     hint: "0 đến 50",
+    kind: "int",
+  },
+  {
+    key: "daily_ocr",
+    label: "Số lần đọc ảnh thành nội dung mỗi người soạn mỗi ngày",
+    hint: "0 đến 200",
     kind: "int",
   },
   {
