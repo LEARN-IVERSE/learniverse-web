@@ -163,6 +163,10 @@ export type AiSettingsIn = {
      */
     daily_teach_sessions?: number | null;
     /**
+     * Daily Ocr
+     */
+    daily_ocr?: number | null;
+    /**
      * Price Input Per M
      */
     price_input_per_m?: number | null;
@@ -204,6 +208,7 @@ export type AiSettingsOut = {
     daily_messages: AiFieldOut;
     daily_images: AiFieldOut;
     daily_teach_sessions: AiFieldOut;
+    daily_ocr: AiFieldOut;
     price_input_per_m: AiFieldOut;
     price_output_per_m: AiFieldOut;
     /**
@@ -1650,6 +1655,38 @@ export type NotificationsOut = {
      * Items
      */
     items: Array<NotificationOut>;
+};
+
+/**
+ * OcrIn
+ */
+export type OcrIn = {
+    /**
+     * Subject
+     */
+    subject: string;
+    /**
+     * Media Id
+     */
+    media_id: string;
+};
+
+/**
+ * OcrOut
+ */
+export type OcrOut = {
+    /**
+     * Markdown
+     */
+    markdown: string;
+    /**
+     * Uncertain
+     */
+    uncertain?: Array<string>;
+    /**
+     * Uses Left
+     */
+    uses_left: number;
 };
 
 /**
@@ -5104,6 +5141,31 @@ export type AdminContentTheoryImageResponses = {
 };
 
 export type AdminContentTheoryImageResponse = AdminContentTheoryImageResponses[keyof AdminContentTheoryImageResponses];
+
+export type AdminContentReadImageData = {
+    body: OcrIn;
+    path?: never;
+    query?: never;
+    url: '/v1/admin/content/ocr';
+};
+
+export type AdminContentReadImageErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type AdminContentReadImageError = AdminContentReadImageErrors[keyof AdminContentReadImageErrors];
+
+export type AdminContentReadImageResponses = {
+    /**
+     * Successful Response
+     */
+    200: OcrOut;
+};
+
+export type AdminContentReadImageResponse = AdminContentReadImageResponses[keyof AdminContentReadImageResponses];
 
 export type AdminContentImportTemplateData = {
     body?: never;

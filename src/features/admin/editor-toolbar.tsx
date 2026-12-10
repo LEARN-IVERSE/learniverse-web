@@ -1,10 +1,11 @@
 "use client";
 
-import { Bold, Heading3, List, Sigma } from "lucide-react";
+import { Bold, Heading3, List, ScanText, Sigma } from "lucide-react";
 import { type RefObject, useState } from "react";
 
 import { FormulaDialog } from "./formula-dialog";
 import { type Edit, type Formula, formulaAt, prefixLines, putFormula, wrap } from "./markdown-edit";
+import { OcrDialog } from "./ocr-dialog";
 import { TheoryImageButton } from "./theory-image";
 
 type Field = HTMLTextAreaElement | HTMLInputElement;
@@ -85,14 +86,21 @@ export function EditorToolbar({
   onChange,
   subject,
   target,
+  ocr = true,
 }: {
   box: RefObject<HTMLTextAreaElement | null>;
   value: string;
   onChange: (v: string) => void;
   subject: string;
   target: string;
+  ocr?: boolean;
 }) {
+  const [reading, setReading] = useState(false);
   const btn = "rounded-lg p-1.5 text-slate-600 hover:bg-slate-100";
+  const insertBlock = (md: string) => {
+    const [s] = selection(box.current, value);
+    apply(box.current, imageParagraph(value, s, md), onChange);
+  };
   const run = (make: (s: number, e: number) => Edit) => {
     const [s, e] = selection(box.current, value);
     apply(box.current, make(s, e), onChange);
@@ -127,19 +135,31 @@ export function EditorToolbar({
         <Heading3 className="size-4" />
       </button>
       <FormulaButton box={box} value={value} onChange={onChange} />
-      <TheoryImageButton
-        subject={subject}
-        target={target}
-        onInsert={(md) => {
-          const [s] = selection(box.current, value);
-          apply(box.current, imageParagraph(value, s, md), onChange);
-        }}
-      />
+      <TheoryImageButton subject={subject} target={target} onInsert={insertBlock} />
+      {ocr && (
+        <button
+          type="button"
+          onClick={() => setReading(true)}
+          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm font-semibold text-violet-700 hover:bg-violet-50"
+        >
+          <ScanText aria-hidden className="size-4" /> Từ ảnh (AI)
+        </button>
+      )}
+      {reading && (
+        <OcrDialog
+          subject={subject}
+          onClose={() => setReading(false)}
+          onInsert={(md) => {
+            insertBlock(md);
+            setReading(false);
+          }}
+        />
+      )}
     </div>
   );
 }
 
-/** Image Markdown placed as its own paragraph at `at`. */
+/** Markdown placed as its own paragraph at `at`. */
 function imageParagraph(value: string, at: number, md: string): Edit {
   const before = value.slice(0, at).replace(/\s*$/, "");
   const after = value.slice(at).replace(/^\s*/, "");
