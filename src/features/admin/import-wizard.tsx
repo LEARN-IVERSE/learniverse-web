@@ -18,6 +18,7 @@ import { adminContentImportCheck, adminContentImportRead, type RowOut, type Shee
 import { cn } from "@/lib/utils";
 
 import { errorText } from "./content-labels";
+import { FilePicker } from "./file-picker";
 import { type Notice, NoticeBar, useSubmit } from "./lesson-editor";
 import { QuestionPreview } from "./question-form";
 
@@ -66,6 +67,7 @@ export function ImportWizard({ subject, isAdmin }: { subject: string; isAdmin: b
   const [force, setForce] = useState<Set<number>>(new Set());
   const [onlyProblems, setOnlyProblems] = useState(false);
   const [pasted, setPasted] = useState("");
+  const [sheetName, setSheetName] = useState<string | null>(null);
   const [working, setWorking] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
   const { busy, send } = useSubmit(isAdmin, () => setStep("done"), setNotice);
@@ -163,23 +165,19 @@ export function ImportWizard({ subject, isAdmin }: { subject: string; isAdmin: b
             >
               <Download aria-hidden className="size-4" /> Tải file mẫu (.xlsx)
             </a>
-            <label className="block text-xs font-semibold text-slate-600">
-              Chọn file
-              <input
-                type="file"
-                accept=".xlsx,.csv"
-                disabled={working}
-                className="mt-1 block w-full text-sm"
-                onChange={async (e) => {
-                  const file = e.target.files?.[0];
-                  e.target.value = "";
-                  if (!file) return;
-                  if (file.size > 2 * 1024 * 1024)
-                    return setNotice({ ok: false, text: "File quá lớn (tối đa 2 MB)." });
-                  await read({ file_name: file.name, content_base64: await toBase64(file) });
-                }}
-              />
-            </label>
+            <FilePicker
+              label="Chọn file Excel (.xlsx) hoặc CSV"
+              accept=".xlsx,.csv"
+              fileName={sheetName}
+              disabled={working}
+              onPick={async (file) => {
+                if (!file) return;
+                if (file.size > 2 * 1024 * 1024)
+                  return setNotice({ ok: false, text: "File quá lớn (tối đa 2 MB)." });
+                setSheetName(file.name);
+                await read({ file_name: file.name, content_base64: await toBase64(file) });
+              }}
+            />
           </section>
           <section className="space-y-3 rounded-[1.5rem] bg-white p-5 ring-1 ring-slate-100">
             <h3 className="flex items-center gap-2 font-heading text-lg font-bold">
