@@ -2411,6 +2411,10 @@ export type SectionIn = {
  */
 export type SectionOut = {
     /**
+     * Id
+     */
+    id: string;
+    /**
      * Title
      */
     title: string;
@@ -2450,6 +2454,16 @@ export type SheetOut = {
     rows: Array<{
         [key: string]: string;
     }>;
+};
+
+/**
+ * SpeechOut
+ */
+export type SpeechOut = {
+    /**
+     * Url
+     */
+    url: string;
 };
 
 /**
@@ -3334,6 +3348,36 @@ export type CatalogSearchLessonsResponses = {
 };
 
 export type CatalogSearchLessonsResponse = CatalogSearchLessonsResponses[keyof CatalogSearchLessonsResponses];
+
+export type SpeechSectionAudioData = {
+    body?: never;
+    path: {
+        /**
+         * Section Id
+         */
+        section_id: string;
+    };
+    query?: never;
+    url: '/v1/lessons/sections/{section_id}/audio';
+};
+
+export type SpeechSectionAudioErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SpeechSectionAudioError = SpeechSectionAudioErrors[keyof SpeechSectionAudioErrors];
+
+export type SpeechSectionAudioResponses = {
+    /**
+     * Successful Response
+     */
+    200: SpeechOut;
+};
+
+export type SpeechSectionAudioResponse = SpeechSectionAudioResponses[keyof SpeechSectionAudioResponses];
 
 export type ActivitiesLessonActivitiesData = {
     body?: never;

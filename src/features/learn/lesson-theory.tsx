@@ -9,6 +9,7 @@ import { PageSkeleton } from "@/components/states/page-skeleton";
 import { askAboutLesson } from "@/features/ai/ask-ai";
 import { activitiesLessonEssays, catalogLesson } from "@/lib/api-client";
 
+import { ListenButton } from "./listen-button";
 import { MathText } from "./math-text";
 import { TheoryCheck } from "./theory-check";
 import { useStudyTimer } from "../progress/use-study-timer";
@@ -75,11 +76,12 @@ export function LessonTheory() {
       <div className="mt-6 space-y-5">
         {lesson.sections.map((section, i) => (
           <section
-            key={section.title}
+            key={section.id}
             id={`section-${i + 1}`}
             className="scroll-mt-24 rounded-[1.75rem] bg-white p-6 ring-1 ring-blue-100"
           >
-            <h2 className="font-heading text-2xl font-bold text-slate-900">{section.title}</h2>
+            <ListenButton sectionId={section.id} title={section.title} />
+            <h2 className="mt-2 font-heading text-2xl font-bold text-slate-900">{section.title}</h2>
             <MathText md={section.body_md} className="mt-3" />
           </section>
         ))}

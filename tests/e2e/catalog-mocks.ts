@@ -77,6 +77,7 @@ const MATH_LESSON = {
   title: "Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn",
   sections: [
     {
+      id: "5e0c1a1e-0000-4000-8000-000000000001",
       title: "Phương trình bậc nhất hai ẩn",
       body_md:
         "Phương trình có dạng $ax + by = c$.\n\n$$\n\\begin{cases} x + y = 5 \\\\ x - y = 1 \\end{cases}\n$$",
