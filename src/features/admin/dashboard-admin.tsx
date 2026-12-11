@@ -33,7 +33,14 @@ const ACTIVITY: Record<string, string> = {
 };
 
 const studyChart = { minutes: { label: "Phút học", color: "#2563eb" } } satisfies ChartConfig;
-const costChart = { cost: { label: "Chi phí ước tính (USD)", color: "#7c3aed" } } satisfies ChartConfig;
+const tokenChart = {
+  input: { label: "Token vào", color: "#7c3aed" },
+  output: { label: "Token ra", color: "#c4b5fd" },
+} satisfies ChartConfig;
+
+const compactNumber = new Intl.NumberFormat("vi-VN", { notation: "compact" });
+/** Axis label for large token counts, e.g. "52 N". */
+const compact = (n: number) => compactNumber.format(n);
 
 /** "1 giờ 5 phút" from seconds. */
 export function duration(seconds: number): string {
@@ -223,11 +230,15 @@ function AiUsage({ period }: { period: Period }) {
   if (data.status === "error") return <ErrorState onRetry={retry} />;
   if (data.status === "loading") return null;
   const a = data.data;
-  const byDay = a.cost_by_day.map((d) => ({ day: shortDay(d.day), cost: Number(d.est_cost_usd.toFixed(5)) }));
+  const byDay = a.tokens_by_day.map((d) => ({
+    day: shortDay(d.day),
+    input: d.input_tokens,
+    output: d.output_tokens,
+  }));
   return (
     <Section
       title="Sử dụng AI"
-      note="Chi phí là ước tính từ số token × giá đã cấu hình; số tiền thật xem ở Google Cloud Billing."
+      note="Tính theo số lần gọi và số token; số tiền thật xem ở Google Cloud Billing."
     >
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Card icon={<Bot aria-hidden className="size-4" />} label="Câu hỏi gửi AI" value={a.messages} />
@@ -241,16 +252,17 @@ function AiUsage({ period }: { period: Period }) {
       </div>
       {byDay.length > 0 && (
         <ChartContainer
-          config={costChart}
+          config={tokenChart}
           className="h-48 w-full"
-          aria-label="Biểu đồ chi phí AI ước tính theo ngày"
+          aria-label="Biểu đồ số token AI theo ngày"
         >
           <BarChart data={byDay} accessibilityLayer>
             <CartesianGrid vertical={false} />
             <XAxis dataKey="day" tickLine={false} axisLine={false} minTickGap={16} />
-            <YAxis tickLine={false} axisLine={false} width={48} />
+            <YAxis tickLine={false} axisLine={false} width={48} tickFormatter={compact} />
             <ChartTooltip content={<ChartTooltipContent />} />
-            <Bar dataKey="cost" fill="var(--color-cost)" radius={4} />
+            <Bar dataKey="input" stackId="tokens" fill="var(--color-input)" />
+            <Bar dataKey="output" stackId="tokens" fill="var(--color-output)" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ChartContainer>
       )}
