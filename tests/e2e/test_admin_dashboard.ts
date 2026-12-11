@@ -34,7 +34,7 @@ const ai = {
   calls: 140,
   input_tokens: 52000,
   output_tokens: 31000,
-  cost_by_day: [{ day: "2026-12-09", est_cost_usd: 0.0123, calls: 40 }],
+  tokens_by_day: [{ day: "2026-12-09", input_tokens: 20000, output_tokens: 12000, calls: 40 }],
   top_users: [
     {
       user_id: "u1",
@@ -96,7 +96,7 @@ test.describe("admin dashboard", () => {
     await expect(page.getByLabel("Biểu đồ thời gian học theo ngày")).toBeVisible();
     await expect(page.getByRole("cell", { name: "Toán 9" })).toBeVisible();
     // No total AI money anywhere on the page.
-    await expect(page.getByText(/Tổng chi phí|Tổng tiền/)).toHaveCount(0);
+    await expect(page.getByText(/chi phí|Tổng tiền|USD/i)).toHaveCount(0);
     await expect(page.getByRole("cell", { name: "1.200 / 800" })).toBeVisible();
     await expect(page.getByText(/\$0\.00/)).toHaveCount(0); // no money per account
     await expect(page.getByRole("cell", { name: /Học sinh 3/ })).toBeVisible();

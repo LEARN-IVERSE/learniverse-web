@@ -83,7 +83,7 @@ export type AiFieldOut = {
 /**
  * AiOut
  *
- * AI usage in the period. Costs are estimates from tokens times configured prices.
+ * AI usage in the period, counted in calls and tokens (never money).
  */
 export type AiOut = {
     /**
@@ -115,9 +115,9 @@ export type AiOut = {
      */
     output_tokens: number;
     /**
-     * Cost By Day
+     * Tokens By Day
      */
-    cost_by_day: Array<DayCostOut>;
+    tokens_by_day: Array<DayTokensOut>;
     /**
      * Top Users
      */
@@ -167,14 +167,6 @@ export type AiSettingsIn = {
      */
     daily_ocr?: number | null;
     /**
-     * Price Input Per M
-     */
-    price_input_per_m?: number | null;
-    /**
-     * Price Output Per M
-     */
-    price_output_per_m?: number | null;
-    /**
      * Enabled
      */
     enabled?: boolean;
@@ -209,8 +201,6 @@ export type AiSettingsOut = {
     daily_images: AiFieldOut;
     daily_teach_sessions: AiFieldOut;
     daily_ocr: AiFieldOut;
-    price_input_per_m: AiFieldOut;
-    price_output_per_m: AiFieldOut;
     /**
      * Updated At
      */
@@ -890,24 +880,6 @@ export type ConversationOut = {
 };
 
 /**
- * DayCostOut
- */
-export type DayCostOut = {
-    /**
-     * Day
-     */
-    day: string;
-    /**
-     * Est Cost Usd
-     */
-    est_cost_usd: number;
-    /**
-     * Calls
-     */
-    calls: number;
-};
-
-/**
  * DaySecondsOut
  */
 export type DaySecondsOut = {
@@ -919,6 +891,28 @@ export type DaySecondsOut = {
      * Seconds
      */
     seconds: number;
+};
+
+/**
+ * DayTokensOut
+ */
+export type DayTokensOut = {
+    /**
+     * Day
+     */
+    day: string;
+    /**
+     * Input Tokens
+     */
+    input_tokens: number;
+    /**
+     * Output Tokens
+     */
+    output_tokens: number;
+    /**
+     * Calls
+     */
+    calls: number;
 };
 
 /**

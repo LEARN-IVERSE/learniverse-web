@@ -26,17 +26,14 @@ type Key =
   | "daily_messages"
   | "daily_images"
   | "daily_teach_sessions"
-  | "daily_ocr"
-  | "price_input_per_m"
-  | "price_output_per_m";
+  | "daily_ocr";
 
 type Field = {
   key: Key;
   label: string;
   hint?: string;
 } & (
-  | { kind: "text" | "int" | "price" | "thinking" }
-  | { kind: "select"; options: readonly (readonly [string, string])[] }
+  { kind: "text" | "int" | "thinking" } | { kind: "select"; options: readonly (readonly [string, string])[] }
 );
 
 const THINKING_LEVELS = [
@@ -101,18 +98,6 @@ const FIELDS: Field[] = [
     hint: "0 đến 200",
     kind: "int",
   },
-  {
-    key: "price_input_per_m",
-    label: "Giá token vào (USD cho 1 triệu token)",
-    hint: "Chỉ để ước tính chi phí",
-    kind: "price",
-  },
-  {
-    key: "price_output_per_m",
-    label: "Giá token ra (USD cho 1 triệu token)",
-    hint: "Chỉ để ước tính chi phí",
-    kind: "price",
-  },
 ];
 
 type Draft = Record<Key, string>;
@@ -126,7 +111,7 @@ function fromServer(s: AiSettingsOut): Draft {
   ) as Draft;
 }
 
-/** /admin/ai: model, daily allowances, token prices and the AI off switch. The API key is not here. */
+/** /admin/ai: model, daily allowances and the AI off switch. The API key is not here. */
 export function AiSettingsAdmin() {
   const [data, retry] = useApi("admin:ai-settings", () => adminAiGetAiSettings());
   if (data.status === "error") return <ErrorState onRetry={retry} />;
@@ -198,7 +183,7 @@ function Form({ initial: first }: { initial: AiSettingsOut }) {
     const body: Record<string, unknown> = { enabled };
     for (const { key, kind } of availableFields) {
       const raw = draft[key].trim();
-      body[key] = raw === "" ? null : kind === "int" || kind === "price" ? Number(raw) : raw;
+      body[key] = raw === "" ? null : kind === "int" ? Number(raw) : raw;
     }
     const { data, error } = await adminAiPutAiSettings({ body: body as never });
     setBusy(false);
@@ -280,7 +265,7 @@ function Form({ initial: first }: { initial: AiSettingsOut }) {
                   aria-describedby={hintId}
                   type={control.kind === "text" ? "text" : "number"}
                   min={0}
-                  step={control.kind === "price" ? "0.01" : control.kind === "int" ? "1" : undefined}
+                  step={control.kind === "int" ? "1" : undefined}
                   className={field}
                   value={draft[key]}
                   placeholder={show(initial[key].default) || "(không có)"}
