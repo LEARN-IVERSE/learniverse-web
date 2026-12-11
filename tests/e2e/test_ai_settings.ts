@@ -20,8 +20,6 @@ const settings = (over: Record<string, unknown> = {}) => ({
   daily_images: field(5, 5),
   daily_teach_sessions: field(3, 3),
   daily_ocr: field(20, 20),
-  price_input_per_m: field(0.3, 0.3),
-  price_output_per_m: field(2.5, 2.5),
   updated_at: null,
   updated_by: null,
   ...over,
