@@ -1,8 +1,8 @@
+import Link from "next/link";
+
 import { CometLogo } from "@/components/brand/comet-logo";
 import { Wordmark } from "@/components/brand/wordmark";
-
-// Labels only; they do not link anywhere.
-const FOOTER_LINKS = ["Giới thiệu", "Liên hệ", "Điều khoản", "Chính sách bảo mật"];
+import { INFO_LINKS } from "@/features/info/info-page";
 
 export function AppFooter() {
   return (
@@ -13,9 +13,13 @@ export function AppFooter() {
           <CometLogo className="size-7" />
           <Wordmark className="text-lg" />
         </span>
-        {FOOTER_LINKS.map((label) => (
-          <span key={label}>{label}</span>
-        ))}
+        <nav aria-label="Thông tin" className="contents">
+          {INFO_LINKS.map(([href, label]) => (
+            <Link key={href} href={href} className="hover:text-blue-700 hover:underline">
+              {label}
+            </Link>
+          ))}
+        </nav>
         <span className="ml-auto text-xs tracking-widest uppercase">Our universe of learning</span>
       </div>
     </footer>

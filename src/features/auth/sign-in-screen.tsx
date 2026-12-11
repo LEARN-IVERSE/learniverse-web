@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect } from "react";
 
 import { CometLogo } from "@/components/brand/comet-logo";
 import { Mascot } from "@/components/brand/mascot";
 import { Wordmark } from "@/components/brand/wordmark";
+import { INFO_LINKS } from "@/features/info/info-page";
 import type { MeOut } from "@/lib/api-client";
 
 import { GoogleSignIn } from "./google-sign-in";
@@ -61,6 +63,13 @@ export function SignInScreen() {
       <p className="mt-6 text-xs text-muted-foreground">
         LEARNIVERSE chỉ nhận tên và email từ Google, không bao giờ thấy mật khẩu của bạn.
       </p>
+      <nav aria-label="Thông tin" className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs">
+        {INFO_LINKS.map(([href, label]) => (
+          <Link key={href} href={href} className="font-semibold text-blue-700 hover:underline">
+            {label}
+          </Link>
+        ))}
+      </nav>
     </section>
   );
 }
